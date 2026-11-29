@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import { site } from '../data/site';
+import { faqSchema, breadcrumbSchema } from '../data/schema';
+const crumbs = [{ href: '/tenants', label: 'Tenants' }];
+const faqs = [
+  { q: 'What do I pay to secure a home?', a: "A holding deposit of no more than one week's rent, which goes towards your first month's rent once the tenancy starts. You then pay the first month's rent and a tenancy deposit of no more than five weeks' rent (six weeks if the annual rent is £50,000 or more)." },
+  { q: 'Where is my deposit held?', a: 'Your deposit is registered with a government-approved deposit protection scheme within 30 days of payment, and we send you the details. (Scheme to confirm.)' },
+  { q: 'Do I pay any agency fees?', a: 'No. Under the Tenant Fees Act 2019, letting agents cannot charge tenants fees for referencing, tenancy agreements or check-in.' },
+  { q: "What does the Renters' Rights Act mean for me?", a: 'Tenancies now run on a rolling, periodic basis, landlords can no longer use "no-fault" section 21 evictions, and rent increases follow a formal process once a year. You can ask to keep a pet, and a landlord cannot unreasonably refuse.' },
+];
+---
+<Base title="Renting with Bramstone Atthill | London Tenants" description="How to rent a home with Bramstone Atthill: applying, referencing, holding deposits, repairs and your rights as a tenant in London." schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="For tenants" title="Renting with Bramstone Atthill" lead="A well-kept home, a clear tenancy and a named manager who answers. Here is how renting with us works." cta={false}>
+    <div class="btn-row"><a class="btn btn--primary" href="#repairs">Report a repair</a><a class="btn btn--outline" href="/contact?type=tenant">Contact your manager</a></div>
+  </PageHero>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2 style="margin-bottom:24px">How to rent a home</h2>
+        <ol class="steps">
+          <li><div><h4>View the home</h4><p>Book a viewing online or by phone. Every viewing is accompanied.</p></div></li>
+          <li><div><h4>Make an offer</h4><p>Tell us the rent, move-in date and tenancy terms you would like. We pass every offer to the landlord.</p></div></li>
+          <li><div><h4>Holding deposit and referencing</h4><p>Once agreed, you pay a holding deposit of up to one week's rent and we carry out referencing and Right to Rent checks.</p></div></li>
+          <li><div><h4>Sign and move in</h4><p>You sign the tenancy agreement, pay the first month's rent and deposit, and we check you in with a full inventory.</p></div></li>
+        </ol>
+      </div>
+      <aside class="aside" id="repairs">
+        <h3>Report a repair</h3>
+        <p>For emergencies such as a gas leak, flood, no heating or a security problem, call our 24/7 line on <a href={`tel:${site.emergencyPhone.replace(/\s/g, '')}`}>{site.emergencyPhone}</a>. If you smell gas, call the National Gas Emergency Service on 0800 111 999 first.</p>
+        <p>For everything else, tell your property manager or use the form.</p>
+        <a class="btn btn--primary" href="/contact?type=repair">Report a repair</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <span class="eyebrow">During your tenancy</span>
+      <h2 style="margin-bottom:16px">What we do for you</h2>
+      <ul class="ticks" style="margin-bottom:40px">
+        <li>A named property manager for the whole tenancy</li>
+        <li>Repairs arranged with vetted local contractors</li>
+        <li>Annual gas safety and regular electrical checks</li>
+        <li>Your deposit protected in a government-approved scheme</li>
+        <li>A fair, documented check-out and prompt deposit return</li>
+      </ul>
+      <h2 style="margin-bottom:24px">Questions from tenants</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+</Base>

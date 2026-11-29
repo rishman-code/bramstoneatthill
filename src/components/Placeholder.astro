@@ -1,0 +1,6 @@
+---
+interface Props { label?: string }
+import { isLive } from '../data/site';
+const { label = 'To confirm' } = Astro.props;
+---
+{!isLive && <div class="placeholder"><strong>{label}:</strong> <slot /></div>}

@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Promises from '../../components/Promises.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { faqSchema, serviceSchema, breadcrumbSchema } from '../../data/schema';
+import { site } from '../../data/site';
+
+const crumbs = [{ href: '/landlords', label: 'Landlords' }, { href: '/landlords/property-management', label: 'Property management' }];
+const faqs = [
+  { q: 'What does fully managed mean?', a: `It means we look after the property and the tenancy from start to finish. We find and reference the tenant, protect the deposit, collect the rent, arrange repairs, carry out inspections, keep every safety certificate in date and handle the check-out. You get one named manager and a monthly statement.` },
+  { q: 'How much does property management cost in London?', a: `Our fully managed service is ${site.managementFee} of the monthly rent, including VAT. Every fee, including VAT, is listed on our <a href="/landlords/fees">fees page</a>.` },
+  { q: 'Who do my tenants call when something breaks?', a: `They call their property manager during office hours, and our 24/7 line out of hours. We triage every report, send a vetted local contractor and keep you informed. We agree a spending limit with you, and we ask before going above it unless it is an emergency.` },
+  { q: 'How often do you inspect the property?', a: `We inspect at least twice a year, and more often for HMOs or where a tenancy needs closer attention. You receive a written report with photographs after each visit.` },
+  { q: 'Can you take over a property that is already let?', a: `Yes. We take over existing tenancies regularly. We check the paperwork, deposit registration and certificates, introduce ourselves to the tenant and put right anything that is missing.` },
+  { q: "How does the Renters' Rights Act affect managed landlords?", a: `The Act ends section 21 "no-fault" evictions, moves tenancies onto a periodic basis and sets a formal process for rent increases. We keep your tenancy and paperwork in line with the rules as they come into force. Read our <a href="/guides/renters-rights-act">Renters' Rights Act guide</a> for the detail.` },
+  { q: 'Is my rent and deposit money protected?', a: `Client money is held in a designated client account and covered by a Client Money Protection scheme. Deposits are registered with a government-approved scheme within 30 days. (Scheme names to be confirmed.)` },
+];
+const title = 'Property Management London | Fully Managed Lettings';
+const description = 'Fully managed lettings for London landlords: rent collection, maintenance, inspections, deposits and compliance handled by one named property manager.';
+---
+<Base title={title} description={description} schema={[serviceSchema('Property management', description, '/landlords/property-management'), faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="For landlords · Fully managed"
+    title="Property management in London"
+    lead="One named property manager looks after your home, your tenants and every certificate, so the rent arrives and nothing is missed. We manage flats, houses and HMOs across North, North West and Central London."
+  />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 style="margin-top:0">What fully managed includes</h2>
+        <p>Most landlords come to us because managing a London let has become a second job. Regulation keeps changing, tenants expect quick answers and a missed certificate can mean a fine or an invalid notice. Our fully managed service takes all of that off your hands.</p>
+        <ul class="ticks ticks--2">
+          <li>Marketing, viewings and tenant referencing</li>
+          <li>Right to Rent checks</li>
+          <li>Tenancy agreement and move-in paperwork</li>
+          <li>Independent inventory and check-in</li>
+          <li>Deposit registered with a protection scheme</li>
+          <li>Monthly rent collection and arrears chasing</li>
+          <li>Monthly online statements</li>
+          <li>Repairs and maintenance with vetted contractors</li>
+          <li>24/7 emergency line for tenants</li>
+          <li>Inspections with photo reports</li>
+          <li>Gas safety, EICR and EPC renewals tracked</li>
+          <li>Smoke and carbon monoxide alarm checks</li>
+          <li>Licensing applications and renewals</li>
+          <li>Rent reviews through the formal process</li>
+          <li>Check-out and deposit return</li>
+          <li>Utility and council tax notifications</li>
+        </ul>
+      </div>
+      <aside class="aside sticky">
+        <span class="eyebrow">Our fee</span>
+        <h3>{site.managementFee} of monthly rent, including VAT</h3>
+        <p>Fully managed, with one named property manager. See the <a href="/landlords/fees">full fee schedule</a> for every cost, including VAT.</p>
+        <div class="btn-row" style="margin-top:20px">
+          <a class="btn btn--primary" href="/valuation">Book a rental valuation</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Your manager</span>
+          <h2>One person who knows your property.</h2>
+        </div>
+        <p class="muted">You and your tenants deal with the same named manager from the first viewing to the final check-out. They know the building, the neighbours and the history of every repair.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Response times</h3><p>Emergencies such as a gas leak, flood or no heating in winter are attended the same day. Urgent repairs are booked within 24 hours, and routine jobs within five working days. (Response targets to confirm.)</p></div>
+        <div class="card"><h3>Repairs and contractors</h3><p>We use local, insured contractors we have worked with for years. We agree a spending limit with you, send quotes for anything larger and keep the invoices on your statement.</p></div>
+        <div class="card"><h3>Inspections and reporting</h3><p>We visit at least twice a year and send a written report with photographs. You can see rent, costs and certificates in one monthly statement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="eyebrow">Compliance</span>
+        <h2 style="margin-top:0">Every certificate tracked and renewed.</h2>
+        <p>A London landlord has more legal duties now than at any time before. We hold every document on file, renew it before it expires and make sure the right paperwork reaches the tenant at the right time.</p>
+        <ul>
+          <li><strong>Gas safety</strong>: an annual check by a Gas Safe registered engineer, with the record given to tenants.</li>
+          <li><strong>Electrical safety (EICR)</strong>: a report at least every five years, with any remedial work completed in time.</li>
+          <li><strong>Energy Performance Certificate</strong>: a valid EPC meeting the minimum rating before the property is let.</li>
+          <li><strong>Deposit protection</strong>: registered with a government-approved scheme and the prescribed information served within 30 days.</li>
+          <li><strong>Right to Rent</strong>: checks carried out and recorded for every adult occupier.</li>
+          <li><strong>Smoke and carbon monoxide alarms</strong>: fitted, tested on the first day of each tenancy and repaired when reported.</li>
+          <li><strong>Licensing</strong>: selective, additional and mandatory HMO licences applied for and renewed where your borough requires them.</li>
+          <li><strong>Renters' Rights Act</strong>: tenancies, notices and rent increases handled under the new rules.</li>
+        </ul>
+      </div>
+      <aside class="aside">
+        <h3>Already let?</h3>
+        <p>We can take over the management of an existing tenancy. We check the deposit, certificates and agreement on day one and fix anything that is missing.</p>
+        <a class="btn btn--outline" href="/contact?type=management">Talk to us about switching</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Service levels</span>
+        <h2>Let and rent collection, or fully managed.</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What's included</th><th>Let and rent collection</th><th>Fully managed</th></tr></thead>
+          <tbody>
+            <tr><td>Rental valuation and marketing</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Viewings, referencing and Right to Rent</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Tenancy agreement and deposit registration</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Monthly rent collection and statements</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Arrears chasing</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+            <tr><td>Repairs, contractors and 24/7 line</td><td class="n">No</td><td class="y">Yes</td></tr>
+            <tr><td>Inspections and compliance tracking</td><td class="n">No</td><td class="y">Yes</td></tr>
+            <tr><td>Check-out and deposit return</td><td class="n">No</td><td class="y">Yes</td></tr>
+            <tr><td>Fee</td><td><strong>{site.letAndCollectFee} of monthly rent, inc. VAT</strong></td><td><strong>{site.managementFee} of monthly rent, inc. VAT</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">What you can expect</span><h2>Four promises to every landlord.</h2></div>
+      <Promises />
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <span class="eyebrow">Questions</span>
+      <h2 style="margin-bottom:28px">Property management FAQs</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand title="Find out what your property could earn." text="A free rental valuation and a straight answer on what fully managed would cost." />
+</Base>

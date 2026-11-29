@@ -1,0 +1,15 @@
+{
+  "name": "bramstone-atthill",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "@astrojs/sitemap": "^3.6.0"
+  }
+}

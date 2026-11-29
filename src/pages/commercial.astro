@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { serviceSchema, breadcrumbSchema } from '../data/schema';
+
+const crumbs = [{ href: '/commercial', label: 'Commercial' }];
+const title = 'Commercial Letting Agents London | Bramstone Atthill';
+const description = 'Commercial letting and management for London shops, offices and mixed-use buildings: tenant find, lease renewals, rent reviews and service charges.';
+---
+<Base title={title} description={description} schema={[serviceSchema('Commercial lettings and property management', description, '/commercial'), breadcrumbSchema(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Commercial property" title="Commercial lettings and property management in London" lead="Shops, offices and mixed-use buildings let to the right business and managed with the same care as our residential homes. Ideal for owners of a parade shop with flats above, or a small portfolio across North and Central London.">
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/contact?type=commercial">Discuss your property</a>
+      <a class="btn btn--outline" href="/valuation?service=commercial">Request a rental appraisal</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Property types</span><h2>What we let and manage.</h2></div>
+      <div class="grid-3">
+        <div class="card"><h3>Retail and high street</h3><p>Shops, cafés and restaurant units on local high streets and parades, let to tenants with the trading history to last.</p></div>
+        <div class="card"><h3>Offices and studios</h3><p>Small and mid-sized offices, creative studios and serviced floors for local businesses and growing teams.</p></div>
+        <div class="card"><h3>Mixed-use buildings</h3><p>The shop-with-flats-above that many London investors own: commercial and residential tenancies managed by one team, with separate accounts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="eyebrow">Our service</span>
+        <h2 style="margin-top:0">From tenant find to rent review.</h2>
+        <ul class="ticks">
+          <li>Marketing and tenant find, including covenant and financial checks</li>
+          <li>Heads of terms and lease negotiation alongside your solicitor</li>
+          <li>Rent reviews and lease renewals, diarised and handled on time</li>
+          <li>Rent and service charge collection, with firm arrears follow-up</li>
+          <li>Service charge budgets and year-end reconciliations</li>
+          <li>Repairs, dilapidations and compliance (fire, asbestos, EPC, electrical)</li>
+          <li>Quarterly reporting to owners</li>
+        </ul>
+      </div>
+      <aside class="aside">
+        <h3>Recent commercial work</h3>
+        <Placeholder label="Case studies to add">two or three named commercial lets or management instructions, with property type, area and outcome.</Placeholder>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand title="Have a commercial property to let?" text="Talk to our commercial team about tenant find or full management." primary={{ href: '/contact?type=commercial', label: 'Talk to the commercial team' }} secondary={{ href: '/landlords/fees', label: 'See our fees' }} />
+</Base>

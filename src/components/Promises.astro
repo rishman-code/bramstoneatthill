@@ -1,0 +1,11 @@
+---
+const items = [
+  { t: 'One named manager', d: 'The same person looks after your property, your tenants and your paperwork.' },
+  { t: 'Repairs handled quickly', d: 'A 24/7 line for emergencies and trusted local contractors for everything else.' },
+  { t: 'Fully compliant', d: 'Gas, electrical, EPC, licensing and deposit rules checked and kept on file.' },
+  { t: 'Clear statements', d: 'Monthly online statements showing every pound collected and spent.' },
+];
+---
+<div class="promises">
+  {items.map((i) => (<div class="promise"><h4>{i.t}</h4><p>{i.d}</p></div>))}
+</div>

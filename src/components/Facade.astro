@@ -1,0 +1,57 @@
+---
+// Flat terraced-facade illustration in brand colours. Stands in for photography
+// until real photos of the agency's buildings are available.
+interface Props { kind?: 'terrace' | 'house'; variant?: 'a' | 'b' | 'c'; label?: string }
+const { kind = 'house', variant = 'a', label = 'Illustration of a London terraced house' } = Astro.props;
+const green = '#1F3B33', brass = '#8C6A33', render = '#ECEBE6', stone = '#DCD8CC', railing = '#1E2B26';
+const doorColour = variant === 'b' ? brass : green;
+const tree = variant !== 'b';
+---
+{kind === 'terrace' ? (
+  <svg viewBox="0 0 560 420" role="img" aria-label={label}>
+    <rect width="560" height="420" fill={stone} />
+    {[37, 205, 373].map((x, i) => (
+      <g>
+        <rect x={x} y="56" width="150" height="364" fill={render} stroke={green} stroke-width="1.5" />
+        <rect x={x + 26} y="90" width="37" height="60" fill={green} />
+        <rect x={x + 86} y="90" width="37" height="60" fill={green} />
+        <rect x={x + 26} y="179" width="37" height="56" fill={green} />
+        <rect x={x + 86} y="179" width="37" height="56" fill={green} />
+        {i !== 1 && <rect x={x + 86} y="265" width="37" height="52" fill={green} />}
+        <path d={`M${x + 49} 420 V345 a26 26 0 0 1 52 0 V420 Z`} fill={i === 0 ? brass : green} />
+        <path d={`M${x + 55} 345 a20 20 0 0 1 40 0`} fill="none" stroke={render} stroke-width="1.5" />
+      </g>
+    ))}
+    <rect x="26" y="45" width="508" height="11" fill={green} />
+    <g stroke={railing} stroke-width="2.2">
+      {Array.from({ length: 46 }, (_, i) => 12 + i * 12).map((x) => (
+        <line x1={x} y1="372" x2={x} y2="396" />
+      ))}
+    </g>
+    <rect x="0" y="394" width="560" height="4" fill={railing} />
+  </svg>
+) : (
+  <svg viewBox="0 0 384 240" role="img" aria-label={label} preserveAspectRatio="xMidYMid slice">
+    <rect width="384" height="240" fill={stone} />
+    <rect x="96" y="40" width="192" height="200" fill={render} stroke={green} stroke-width="1.2" />
+    <rect x="86" y="32" width="212" height="9" fill={green} />
+    <rect x="124" y="70" width="34" height="38" fill={green} />
+    <rect x="226" y="70" width="34" height="38" fill={green} />
+    {variant !== 'c' && <rect x="124" y="132" width="34" height="38" fill={green} />}
+    {variant === 'c' && <rect x="226" y="132" width="34" height="38" fill={green} />}
+    <path d="M222 240 V196 a20 20 0 0 1 40 0 V240 Z" fill={doorColour} />
+    <path d="M228 196 a14 14 0 0 1 28 0" fill="none" stroke={brass} stroke-width="1.5" />
+    {tree && (
+      <g>
+        <rect x="46" y="196" width="3" height="40" fill={railing} />
+        <circle cx="47.5" cy="190" r="17" fill={'#2C4A41'} />
+      </g>
+    )}
+    <g stroke={railing} stroke-width="1.6">
+      {[10, 20, 30, 40, 54, 64, 74, 316, 326, 336, 346, 356, 366, 376].map((x) => (
+        <line x1={x} y1="214" x2={x} y2="236" />
+      ))}
+    </g>
+    <rect x="0" y="234" width="384" height="3" fill={railing} />
+  </svg>
+)}

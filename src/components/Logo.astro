@@ -1,0 +1,9 @@
+---
+import Mark from './Mark.astro';
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+---
+<a href="/" class:list={['logo', { 'logo--dark': dark }]} aria-label="Bramstone Atthill, home">
+  <Mark dark={dark} size={36} />
+  <span class="logo__word">Bramstone <em>Atthill</em></span>
+</a>

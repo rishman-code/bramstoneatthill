@@ -1,0 +1,86 @@
+---
+import { isLive } from '../data/site';
+import Base from '../layouts/Base.astro';
+import Facade from '../components/Facade.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import AreaColumns from '../components/AreaColumns.astro';
+import Promises from '../components/Promises.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { agentSchema } from '../data/schema';
+---
+<Base
+  title="Letting Agents in London | Bramstone Atthill"
+  description="Bramstone Atthill lets and manages homes across London for landlords who want good tenants, steady rent and full compliance. Book a free rental valuation."
+  schema={agentSchema()}
+>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="eyebrow">London letting agents · Lettings · Management</span>
+        <h1>London letting and property management, <em>done properly.</em></h1>
+        <p class="lead">Residential lettings, full property management, blocks, HMOs, short lets and commercial property, from Hampstead to Kensington. One named manager for every home.</p>
+        <div class="search">
+          <p class="search__label">What could your property earn? Get a free rental valuation.</p>
+          <form class="search__row" action="/valuation" method="get">
+            <label class="hp" for="pc">Your property postcode</label>
+            <input id="pc" name="postcode" placeholder="Your property postcode" />
+            <button class="btn btn--primary" type="submit">Get a valuation</button>
+          </form>
+        </div>
+      </div>
+      <Facade kind="terrace" label="Illustration of a Georgian terrace with a brass front door" />
+    </div>
+  </section>
+
+  <TrustStrip />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">What we do</span>
+          <h2>Six services, one team that knows your building.</h2>
+        </div>
+        <p class="muted">Whether you own one flat or a whole block, you deal with the same local office and a manager who knows the property.</p>
+      </div>
+      <ServiceGrid />
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap areas">
+      <div>
+        <span class="eyebrow">Where we work</span>
+        <h2>North, North West and Central London.</h2>
+        <p class="muted">Our managers live and work in the neighbourhoods they look after.</p>
+        <p><a class="link-arrow" href="/areas">All areas we cover →</a></p>
+      </div>
+      <AreaColumns />
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap why">
+      <div>
+        <span class="eyebrow">Why landlords stay with us</span>
+        <blockquote>“Your tenants have one person to call, <em>and that person answers.</em>”</blockquote>
+        {!isLive && <p class="small muted" style="margin-top:20px">Placeholder testimonial, to replace with a real landlord quote.</p>}
+      </div>
+      <Promises />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>20 years</b><span>Managing London homes</span></div>
+        <div class="stat"><b>4.9</b><span>Average Google review score</span></div>
+        <div class="stat"><b>24/7</b><span>Emergency repairs line for tenants</span></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+

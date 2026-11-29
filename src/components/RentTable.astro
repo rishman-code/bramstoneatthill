@@ -1,0 +1,18 @@
+---
+import Placeholder from './Placeholder.astro';
+interface Props { area: string }
+const { area } = Astro.props;
+---
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Property</th><th>Typical rent in {area}</th></tr></thead>
+    <tbody>
+      <tr><td>Studio</td><td>£[X] pcm</td></tr>
+      <tr><td>One bedroom</td><td>£[X] pcm</td></tr>
+      <tr><td>Two bedrooms</td><td>£[X] pcm</td></tr>
+      <tr><td>Three bedrooms</td><td>£[X] pcm</td></tr>
+      <tr><td>Four bedrooms or more</td><td>£[X] pcm</td></tr>
+    </tbody>
+  </table>
+</div>
+<div style="margin-top:12px"><Placeholder>rent levels from Bramstone Atthill's own lets in {area}, updated each quarter.</Placeholder></div>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import ValuationForm from '../components/ValuationForm.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+const crumbs = [{ href: '/valuation', label: 'Rental valuation' }];
+---
+<Base title="Free Rental Valuation London | Bramstone Atthill" description="Book a free, no-obligation rental valuation from a London lettings specialist. Local evidence, a realistic rent and advice on getting it let." schema={breadcrumbSchema(crumbs)}>
+  <section class="section" style="padding-top:64px">
+    <div class="wrap split split--form">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/valuation">Rental valuation</a></nav>
+        <span class="eyebrow">Free and without obligation</span>
+        <h1 style="margin-bottom:20px">What could your property <em>rent for?</em></h1>
+        <p class="lead">A local manager will give you a realistic rent based on homes we have let nearby, and straight advice on getting it let.</p>
+        <h2 style="font-size:26px;margin:40px 0 16px">What happens next</h2>
+        <ol class="steps">
+          <li><div><h4>We call you within one working day</h4><p>To ask a few questions and book a visit at a time that suits you.</p></div></li>
+          <li><div><h4>A local manager visits</h4><p>About 30 minutes at the property. Video valuations are available if you are away.</p></div></li>
+          <li><div><h4>You receive a written valuation</h4><p>A recommended rent, the evidence behind it and the costs of each service level, including our {site.managementFee} fully managed fee.</p></div></li>
+        </ol>
+        <h2 style="font-size:26px;margin:40px 0 16px">What the valuation is based on</h2>
+        <p class="muted">Rents we have achieved on similar homes in the same streets, current competition on the portals, the property's condition and furnishing, and the time of year.</p>
+        <h2 style="font-size:26px;margin:40px 0 16px">Recent lets</h2>
+        <Placeholder label="Evidence to add">two or three recent lets near the main areas, for example "2-bed flat, Belsize Park NW3, let in 9 days at £X pcm".</Placeholder>
+      </div>
+      <div class="sticky"><ValuationForm /></div>
+    </div>
+  </section>
+</Base>

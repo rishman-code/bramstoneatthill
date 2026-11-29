@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import CtaBand from './CtaBand.astro';
+import Placeholder from './Placeholder.astro';
+import RentTable from './RentTable.astro';
+import { agentSchema, breadcrumbSchema } from '../data/schema';
+interface Section { h: string; p: string[] }
+interface Props {
+  name: string; slug: string; region: { name: string; href: string }; postcodes: string;
+  description: string; intro: string; sections: Section[]; licensing: string;
+}
+const p = Astro.props;
+const crumbs = [{ href: '/areas', label: 'Areas' }, { href: p.region.href, label: p.region.name }, { href: `/areas/${p.slug}`, label: p.name }];
+---
+<Base title={`Letting Agents in ${p.name} | Bramstone Atthill`} description={p.description} schema={[agentSchema({ areaServed: { '@type': 'Place', name: `${p.name}, London` } }), breadcrumbSchema(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow={`${p.region.name} · ${p.postcodes}`} title={`Letting agents in ${p.name}`} lead={p.intro} />
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        {p.sections.map((s, i) => (<><h2 style={i === 0 ? 'margin-top:0' : ''}>{s.h}</h2>{s.p.map((t) => <p>{t}</p>)}</>))}
+        <h2>Rents in {p.name}</h2>
+        <RentTable area={p.name} />
+        <h2>Licensing in {p.name}</h2>
+        <p>{p.licensing}</p>
+      </div>
+      <aside class="aside sticky">
+        <h3>Letting in {p.name}?</h3>
+        <p>A local manager will value your property against homes we have let nearby.</p>
+        <a class="btn btn--primary" href="/valuation">Book a rental valuation</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">In {p.name}</span><h2>Recent lets and landlord reviews</h2></div>
+      <Placeholder label="Evidence to add">recent lets and a review from a {p.name} landlord.</Placeholder>
+    </div>
+  </section>
+  <CtaBand title={`Thinking of letting in ${p.name}?`} />
+</Base>

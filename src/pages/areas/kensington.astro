@@ -1,0 +1,24 @@
+---
+import AreaDetail from '../../components/AreaDetail.astro';
+---
+<AreaDetail
+  name="Kensington" slug="kensington" postcodes="W8, W14, SW5, SW7"
+  region={{ name: 'Central London', href: '/areas/central-london' }}
+  description="Letting agents in Kensington: lettings and property management for W8, SW7 and nearby homes, with a named manager. Book a free rental valuation."
+  intro="Kensington is one of London's most sought-after places to rent, and its tenants expect a high standard. We let and manage period houses, mansion flats and mews homes across W8, SW7 and the streets around them."
+  sections={[
+    { h: 'Who rents in Kensington', p: [
+      'Kensington attracts a distinctive mix of tenants. Many are professionals relocating to London for a few years, often with a company paying the rent or helping with the move. Diplomats and embassy staff are drawn to the streets around Kensington Palace Gardens. Families come for the parks and the wide choice of state and independent schools, and postgraduates and academics come for Imperial College and the institutions around South Kensington.',
+      'These tenants tend to stay, look after the home and expect a quick, professional response when something needs fixing. That suits a fully managed service with one named manager who knows the building.',
+    ]},
+    { h: 'The homes', p: [
+      'The housing stock is largely Victorian: white stucco terraces arranged around private garden squares, red-brick mansion blocks along the main roads and quiet cobbled mews behind them. Much of it has been converted into flats, so most lettings involve a leasehold flat in a building with its own freeholder and managing agent. We work with them on consents, service charges and access for works, and we also manage blocks directly.',
+      'Furnished lets remain common for relocating tenants, while families looking for a longer stay often prefer unfurnished homes.',
+    ]},
+    { h: 'Transport and amenities', p: [
+      'High Street Kensington and Gloucester Road stations are on the Circle and District lines, with the Piccadilly line at Gloucester Road and South Kensington, and the Central line at Holland Park and Notting Hill Gate. Heathrow is about 40 minutes away on the Piccadilly line, which matters to tenants who travel often.',
+      'Kensington Gardens and Holland Park are on the doorstep, Kensington High Street covers everyday shopping, and the museums of South Kensington are a short walk away.',
+    ]},
+  ]}
+  licensing="Kensington falls within the Royal Borough of Kensington and Chelsea. Mandatory HMO licensing applies everywhere, and the council may run additional schemes. We confirm the current requirements for each property before it is let. (Current RBKC schemes to confirm before launch.)"
+/>

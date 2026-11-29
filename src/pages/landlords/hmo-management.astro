@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { faqSchema, serviceSchema, breadcrumbSchema } from '../../data/schema';
+
+const crumbs = [{ href: '/landlords', label: 'Landlords' }, { href: '/landlords/hmo-management', label: 'HMO management' }];
+const faqs = [
+  { q: 'Does my property need an HMO licence?', a: 'A mandatory HMO licence is needed when five or more people from two or more households share facilities such as a kitchen or bathroom. Many London boroughs also run additional licensing for smaller HMOs, and some run selective licensing for ordinary lets. We check the current scheme for your street before anything else.' },
+  { q: 'What happens if I let an HMO without a licence?', a: 'Councils can issue large civil penalties, and tenants can apply for a rent repayment order covering rent they paid while the property was unlicensed. It is one of the most expensive mistakes a landlord can make.' },
+  { q: 'Do you let HMO rooms individually?', a: 'Yes. We can let room by room on individual agreements or the whole house on a joint tenancy, depending on the property, the licence and what you want to achieve.' },
+];
+const title = 'HMO Management London | Licensed HMO Specialists';
+const description = 'HMO management for London landlords: licensing, room lets, fire safety, bills and inspections handled so your HMO stays compliant and full.';
+---
+<Base title={title} description={description} schema={[serviceSchema('HMO management', description, '/landlords/hmo-management'), faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="For landlords · Houses in multiple occupation" title="HMO management in London" lead="Shared houses earn more and carry more risk. We handle the licence, the fire safety, the rooms and the bills, and inspect more often, so your HMO stays compliant and full." />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 style="margin-top:0">Licensing, borough by borough</h2>
+        <p>Every London borough sets its own rules. Mandatory licensing covers larger HMOs everywhere in England, but several of the boroughs we cover, including Camden, Islington, Brent and Barnet, also run or have consulted on additional licensing schemes for smaller shared houses. Schemes are renewed and changed every few years, so we check the current position for each address rather than relying on last year's answer.</p>
+        <Placeholder>check the current additional and selective licensing schemes in Camden, Islington, Brent, Barnet, Westminster and Kensington and Chelsea before launch, and list them here with links to each council.</Placeholder>
+        <h2>Fire safety and room standards</h2>
+        <p>HMOs must meet stricter standards than single lets. We arrange and keep records of:</p>
+        <ul>
+          <li>Fire risk assessments, fire doors, interlinked alarms and emergency lighting where needed</li>
+          <li>Minimum bedroom sizes and the maximum number of occupiers on the licence</li>
+          <li>Kitchen and bathroom ratios set by the council's amenity standards</li>
+          <li>Gas safety, EICR and EPC, as with any let</li>
+          <li>Clear notices showing the manager's name and contact details</li>
+        </ul>
+        <h2>Room lets and voids</h2>
+        <p>We let rooms individually or as a whole house, reference each tenant and fill vacancies quickly so one empty room does not eat into the year. Where it suits the property, we set up bills-included rents covering energy, water, broadband and council tax, and manage the accounts.</p>
+        <h2>Inspections and fees</h2>
+        <p>Shared houses need closer attention. We inspect HMOs more often than single lets and check communal areas, fire doors and alarms on every visit.</p>
+        <Placeholder>HMO inspection frequency and HMO management fee.</Placeholder>
+      </div>
+      <aside class="aside sticky">
+        <h3>Thinking of converting to an HMO?</h3>
+        <p>Talk to us before you start. Planning rules (including Article 4 directions in many boroughs), licensing and room sizes all affect whether a conversion pays.</p>
+        <a class="btn btn--primary" href="/contact?type=hmo">Talk to an HMO manager</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <span class="eyebrow">Questions</span>
+      <h2 style="margin-bottom:28px">HMO management FAQs</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand title="Get a valuation for your HMO." text="Room-by-room rent advice and a licensing check for your address." />
+</Base>

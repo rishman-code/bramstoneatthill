@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { site, isLive } from '../../data/site';
+import { breadcrumbSchema } from '../../data/schema';
+const crumbs = [{ href: '/landlords', label: 'Landlords' }, { href: '/landlords/fees', label: 'Fees' }];
+const tbc = isLive ? 'Quoted on request' : 'To confirm';
+---
+<Base title="Letting Agent Fees London | Bramstone Atthill" description="Bramstone Atthill's fees for London landlords: let and rent collection and fully managed, plus HMO, short-let, block and commercial services." schema={breadcrumbSchema(crumbs)}>
+  <PageHero crumbs={crumbs} eyebrow="For landlords" title="Our fees" lead="Every fee we charge landlords, set out in full. Letting agents must publish their fees, and we would rather you saw them before we meet." cta={false} />
+  <section class="section">
+    <div class="wrap">
+      <h2 style="margin:0 0 20px">Residential service levels</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Fee</th><th>What's included</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Fully managed</strong></td><td><strong>{site.managementFee} of monthly rent, inc. VAT</strong></td><td>Tenant find, rent collection, repairs, inspections, compliance, check-out and deposit return. <a href="/landlords/property-management">Details</a></td></tr>
+            <tr><td><strong>Let and rent collection</strong></td><td><strong>{site.letAndCollectFee} of monthly rent, inc. VAT</strong></td><td>Valuation, marketing, viewings, referencing, tenancy set-up, deposit registration, monthly rent collection, statements and arrears chasing. <a href="/landlords/lettings">Details</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 style="margin:48px 0 20px">Specialist services</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Fee</th></tr></thead>
+          <tbody>
+            <tr><td>HMO management</td><td>{tbc}</td></tr>
+            <tr><td>Short-let management</td><td><strong>{site.shortLetFee} of booking income, inc. VAT</strong></td></tr>
+            <tr><td>Block management</td><td>{tbc} (usually quoted per flat per year)</td></tr>
+            <tr><td>Commercial management</td><td>{tbc}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 style="margin:48px 0 16px">One-off costs</h2>
+      <p class="prose" style="margin-bottom:20px">Where a property needs any of these, we pass on the supplier's cost with no mark-up.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Fee</th></tr></thead>
+          <tbody>
+            <tr><td>Inventory and check-in</td><td>Charged at cost</td></tr>
+            <tr><td>Check-out report</td><td>Charged at cost</td></tr>
+            <tr><td>Gas safety certificate</td><td>Charged at cost</td></tr>
+            <tr><td>Electrical safety report (EICR)</td><td>Charged at cost</td></tr>
+            <tr><td>Energy Performance Certificate (EPC)</td><td>Charged at cost</td></tr>
+            <tr><td>HMO or property licence application</td><td>Charged at cost</td></tr>
+            <tr><td>Deposit registration</td><td>Charged at cost</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 style="margin:48px 0 16px">Tenant fees</h2>
+      <p class="prose">Under the Tenant Fees Act 2019, tenants pay no fees to us beyond rent, a refundable holding deposit (capped at one week's rent), a refundable tenancy deposit (capped at five weeks' rent where annual rent is under £50,000), and the limited permitted payments the law allows. See our <a href="/tenants">tenants page</a>.</p>
+      {!isLive && <h2 style="margin:48px 0 16px">Client money and redress</h2>}
+      {!isLive && <p class="prose">Client money protection: <span class="ph">scheme to confirm</span>. Redress scheme: <span class="ph">The Property Ombudsman or the Property Redress Scheme, to confirm</span>. Certificates will be linked here.</p>}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
