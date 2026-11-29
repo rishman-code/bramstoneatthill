@@ -1,0 +1,60 @@
+---
+import { site } from '../data/site';
+interface Props { defaultType?: string; heading?: string; showPostcode?: boolean; block?: boolean }
+const { defaultType = 'general', heading, showPostcode = true, block = false } = Astro.props;
+const types = [
+  ['general', 'General enquiry'],
+  ['lettings', 'Letting my property'],
+  ['management', 'Property management'],
+  ['block', 'Block management'],
+  ['hmo', 'HMO management'],
+  ['short-lets', 'Short lets'],
+  ['commercial', 'Commercial property'],
+  ['tenant', "I'm a tenant or looking to rent"],
+  ['repair', 'Reporting a repair'],
+  ['landlord-login', 'Landlord account access'],
+  ['tenant-login', 'Tenant account access'],
+];
+---
+<div class="form-card">
+  {heading && <h3 style="margin-bottom:18px">{heading}</h3>}
+  <form class="form" data-table="bramstone_enquiries" data-phone={site.phone} data-email={site.email} novalidate={false}>
+    <div class="form__grid form__grid--2">
+      <div class="field"><label for="e-name">Your name</label><input id="e-name" name="name" required maxlength="120" autocomplete="name" /></div>
+      <div class="field"><label for="e-email">Email</label><input id="e-email" name="email" type="email" required maxlength="200" autocomplete="email" /></div>
+      <div class="field"><label for="e-phone">Phone <span class="hint">(optional)</span></label><input id="e-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" /></div>
+      <div class="field">
+        <label for="e-type">What is it about?</label>
+        <select id="e-type" name="enquiry_type" required>
+          {types.map(([v, l]) => <option value={v} selected={v === defaultType}>{l}</option>)}
+        </select>
+      </div>
+    </div>
+    {block && (
+      <div class="form__grid form__grid--2">
+        <div class="field"><label for="e-role">You are</label>
+          <select id="e-role" name="client_role">
+            <option value="">Choose one</option>
+            <option>Freeholder</option>
+            <option>Residents' management company (RMC)</option>
+            <option>Right to manage company (RTM)</option>
+            <option>Leaseholder</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label for="e-units">Number of flats</label><input id="e-units" name="units" inputmode="numeric" maxlength="10" /></div>
+      </div>
+    )}
+    {showPostcode && <div class="field"><label for="e-postcode">Property postcode <span class="hint">(optional)</span></label><input id="e-postcode" name="postcode" maxlength="10" autocomplete="postal-code" /></div>}
+    <div class="field"><label for="e-message">How can we help?</label><textarea id="e-message" name="message" required maxlength="4000"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="e-website">Leave this empty</label><input id="e-website" name="website" tabindex="-1" autocomplete="off" /></div>
+    <label class="check"><input type="checkbox" name="consent_privacy" required /> <span>I agree to Bramstone Atthill using these details to reply to my enquiry, as set out in the <a href="/privacy">privacy notice</a>.</span></label>
+    <p class="form-status" role="status" aria-live="polite"></p>
+    <div><button class="btn btn--primary" type="submit">Send enquiry</button></div>
+  </form>
+  <div class="form-done" hidden tabindex="-1">
+    <h3>Thank you, your message has reached us.</h3>
+    <p class="muted">A member of the team will reply within one working day. If it is urgent, call {site.phone}.</p>
+  </div>
+</div>
+<script>import '../scripts/forms';</script>

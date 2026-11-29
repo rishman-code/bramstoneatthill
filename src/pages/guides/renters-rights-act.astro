@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { breadcrumbSchema } from '../../data/schema';
+const crumbs = [{ href: '/landlords', label: 'Landlords' }, { href: '/guides/renters-rights-act', label: "Renters' Rights Act" }];
+---
+<Base title="Renters' Rights Act: A Guide for London Landlords" description="What the Renters' Rights Act changes for London landlords: the end of section 21, periodic tenancies, rent increases, pets and what is still to come." schema={[breadcrumbSchema(crumbs), { '@context': 'https://schema.org', '@type': 'Article', headline: "Renters' Rights Act: a guide for London landlords", author: { '@type': 'Organization', name: 'Bramstone Atthill' } }]}>
+  <PageHero crumbs={crumbs} eyebrow="Landlord guide" title="The Renters' Rights Act: what it means for London landlords" lead="The biggest change to private renting in a generation. Here is what has changed, in plain English, and what you need to do." cta={false} />
+  <section class="section">
+    <div class="wrap prose">
+      <p class="small muted">This guide is general information, not legal advice. Last reviewed: November 2026. (Dates and details to be checked by the agency before publishing.)</p>
+      <h2>No more section 21</h2>
+      <p>Landlords can no longer end a tenancy with a section 21 "no-fault" notice. To regain possession you need a ground under section 8, such as selling the property, moving in yourself or a family member, or serious rent arrears. Some of these grounds cannot be used in the first year of a tenancy, and the notice periods are longer than before.</p>
+      <h2>Periodic tenancies</h2>
+      <p>Fixed-term assured shorthold tenancies have been replaced by periodic assured tenancies that roll from month to month. Tenants can end the tenancy with two months' notice. Existing tenancies have moved onto the new system.</p>
+      <h2>Rent increases</h2>
+      <p>Rent can be increased once a year using the formal section 13 process, with at least two months' notice. Tenants can challenge an increase at the First-tier Tribunal if they think it is above the market rate. Rent review clauses in tenancy agreements no longer apply.</p>
+      <h2>Pets</h2>
+      <p>Tenants can ask to keep a pet and landlords must not unreasonably refuse. You can ask for the pet to be covered by insurance.</p>
+      <h2>Discrimination and bidding</h2>
+      <p>Landlords and agents cannot refuse tenants because they receive benefits or have children, and cannot invite or accept offers above the advertised rent.</p>
+      <h2>Still to come</h2>
+      <p>A private rented sector landlord database and a new ombudsman for private landlords are being introduced, and the Decent Homes Standard is being extended to private rentals. We will update this guide as each part takes effect.</p>
+      <h2>What to do now</h2>
+      <ul>
+        <li>Check your tenancy paperwork and the information you have given tenants is up to date.</li>
+        <li>Keep rent increase dates in your diary and use the formal process.</li>
+        <li>Keep evidence of rent payments and property condition in case you need to rely on a possession ground.</li>
+        <li>Make sure every certificate and licence is current.</li>
+      </ul>
+      <p>Our <a href="/landlords/property-management">fully managed service</a> handles all of this for you.</p>
+    </div>
+  </section>
+  <CtaBand title="Let us handle the new rules." text="Fully managed landlords have every notice, certificate and rent review handled for them." primary={{ href: '/valuation', label: 'Book a rental valuation' }} secondary={{ href: '/landlords/property-management', label: 'Property management' }} />
+</Base>

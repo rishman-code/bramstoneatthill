@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import AreaColumns from '../../components/AreaColumns.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { breadcrumbSchema } from '../../data/schema';
+const crumbs = [{ href: '/areas', label: 'Areas' }];
+---
+<Base title="Areas We Cover | Bramstone Atthill London Letting Agents" description="Bramstone Atthill lets and manages homes across North, North West and Central London, from Islington and Hampstead to Kensington and Marylebone." schema={breadcrumbSchema(crumbs)}>
+  <PageHero crumbs={crumbs} eyebrow="Where we work" title="North, North West and Central London." lead="Our managers live and work in the neighbourhoods they look after. Choose an area to see what we know about it." />
+  <section class="section"><div class="wrap"><AreaColumns /></div></section>
+  <CtaBand />
+</Base>

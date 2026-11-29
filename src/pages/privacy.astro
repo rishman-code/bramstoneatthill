@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { site } from '../data/site';
+---
+<Base title="Privacy Notice | Bramstone Atthill" description="How Bramstone Atthill uses the personal information you give us through this website." noindex>
+  <PageHero eyebrow="Legal" title="Privacy notice" cta={false} />
+  <section class="section">
+    <div class="wrap prose">
+      <Placeholder>a full privacy notice reviewed by the agency's adviser, including the ICO registration number.</Placeholder>
+      <h2>What we collect</h2>
+      <p>When you use our enquiry or valuation forms we collect the details you enter: your name, email address, phone number, the property postcode and type, and your message.</p>
+      <h2>How we use it</h2>
+      <p>We use these details only to reply to your enquiry or arrange your valuation. If you tick the box to receive updates, we may also send you occasional news for London landlords, and you can unsubscribe at any time.</p>
+      <h2>Where it is stored</h2>
+      <p>Form submissions are stored securely with our database provider in the European Union and are accessible only to our team.</p>
+      <h2>Your rights</h2>
+      <p>You can ask to see, correct or delete the information we hold about you by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>

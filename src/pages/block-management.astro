@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { faqSchema, serviceSchema, breadcrumbSchema } from '../data/schema';
+
+const crumbs = [{ href: '/block-management', label: 'Block management' }];
+const faqs = [
+  { q: 'How do we switch managing agents?', a: 'Check the notice period in your current management agreement, then give notice in writing. We handle the handover: we request the accounts, service charge funds, reserve fund, contracts, insurance and building safety records from the outgoing agent, and write to every leaseholder to introduce ourselves.' },
+  { q: 'What is a section 20 consultation?', a: 'Where major works or a long-term agreement will cost any one leaseholder more than the statutory threshold, the landlord must consult leaseholders before committing. We run the notices, obtain estimates and keep the timetable so the costs can be recovered.' },
+  { q: 'Do you work with right to manage companies?', a: 'Yes. We act for freeholders, residents’ management companies and right to manage companies, and we can help a new RTM company take over the running of its building.' },
+  { q: 'How do leaseholders contact you?', a: 'Every building has a named block manager with a direct phone number and email, plus our 24/7 line for emergencies such as leaks, fire alarm faults or a failed door entry system.' },
+];
+const title = 'Block Management London | Bramstone Atthill';
+const description = 'Block management for London freeholders, RMCs and RTM companies: service charges, maintenance, insurance, compliance and clear annual accounts.';
+---
+<Base title={title} description={description} schema={[serviceSchema('Block management', description, '/block-management'), faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="For freeholders, RMCs and RTM companies" title="Block and leasehold management in London" lead="We run London mansion blocks, converted houses and modern developments for the people who own and live in them: clear budgets, well-kept common parts and a block manager who answers.">
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#block-enquiry">Ask for a management proposal</a>
+      <a class="btn btn--outline" href="#switching">Switching managing agents</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><span class="eyebrow">What we manage</span><h2>Everything a well-run building needs.</h2></div>
+        <p class="muted">Block management is a different job from letting a flat. Our block team works for the freeholder or residents' company and answers to the leaseholders who pay the service charge.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Service charges and accounts</h3><p>An annual budget agreed with the board, demands issued on time, arrears followed up, and year-end accounts prepared for independent review and shared with every leaseholder.</p></div>
+        <div class="card"><h3>Section 20 consultations</h3><p>Notices, estimates and timetables for major works and long-term agreements, handled so the costs are properly recoverable.</p></div>
+        <div class="card"><h3>Buildings insurance</h3><p>Cover arranged and reviewed each year, claims handled for leaks and damage, and a clear explanation of what the policy covers.</p></div>
+        <div class="card"><h3>Fire and building safety</h3><p>Fire risk assessments, alarm and emergency lighting servicing, and the records and duties that come with the Building Safety Act for the buildings it applies to.</p></div>
+        <div class="card"><h3>Maintenance and major works</h3><p>Cleaning, gardens, lifts and door entry kept on contract, regular site visits, and planned works from roofs to redecoration overseen from tender to sign-off.</p></div>
+        <div class="card"><h3>Leaseholder support</h3><p>A named block manager, quick answers on lease questions, consents for alterations and subletting, and sale packs for leaseholders who are selling.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="switching">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="eyebrow">Switching managing agents</span>
+        <h2 style="margin-top:0">Changing agent is simpler than most boards expect.</h2>
+        <p>Most buildings come to us because they cannot get answers from their current agent, or because the service charge keeps rising without a clear reason. A handover usually follows these steps:</p>
+        <ol>
+          <li>We visit the building, read the leases and send a written proposal and fee.</li>
+          <li>The board approves and serves notice under the current management agreement.</li>
+          <li>We collect funds, accounts, contracts and safety records from the outgoing agent.</li>
+          <li>We write to every leaseholder, set up the bank accounts and take over contractors.</li>
+          <li>Within the first months we carry out a full building review and report back to the board.</li>
+        </ol>
+        <Placeholder>RICS regulation or IRPM membership, if held, and the block management fee basis (per unit per year).</Placeholder>
+      </div>
+      <div id="block-enquiry">
+        <EnquiryForm defaultType="block" heading="Ask for a block management proposal" block />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Questions</span>
+      <h2 style="margin-bottom:28px">Block management FAQs</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand title="Own a flat in the block as well?" text="We let and manage individual flats too, with the same team." primary={{ href: '/valuation', label: 'Book a rental valuation' }} secondary={{ href: '/landlords/property-management', label: 'Property management' }} />
+</Base>

@@ -1,0 +1,11 @@
+---
+import { site } from '../data/site';
+---
+<div class="trust">
+  <div class="wrap">
+    <ul>
+      {site.memberships.map((m) => <li>{m}{site.placeholdersPending && '*'}</li>)}
+      <li>24/7 emergency repairs line</li>
+    </ul>
+  </div>
+</div>

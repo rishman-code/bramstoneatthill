@@ -1,0 +1,18 @@
+---
+import Facade from './Facade.astro';
+import { sampleListings } from '../data/site';
+---
+<div class="grid-3">
+  {sampleListings.map((p) => (
+    <article class="prop">
+      <div class="prop__img"><Facade variant={p.variant} label={`Illustration standing in for a photo of ${p.title.toLowerCase()}`} /></div>
+      <div class="prop__body">
+        <span class="eyebrow">{p.area}</span>
+        <h3>{p.title}</h3>
+        <p class="prop__specs">{p.specs}</p>
+        <p class="prop__price">{p.price}</p>
+        <span class="tag">Example listing</span>
+      </div>
+    </article>
+  ))}
+</div>

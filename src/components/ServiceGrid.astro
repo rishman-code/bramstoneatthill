@@ -1,0 +1,17 @@
+---
+import { services } from '../data/site';
+import ServiceIcon from './ServiceIcon.astro';
+interface Props { exclude?: string }
+const { exclude } = Astro.props;
+const list = services.filter((s) => s.slug !== exclude);
+---
+<div class="grid-3">
+  {list.map((s) => (
+    <a class="card" href={s.href}>
+      <ServiceIcon />
+      <h3>{s.title}</h3>
+      <p>{s.short}</p>
+      <span class="more">Learn more →</span>
+    </a>
+  ))}
+</div>

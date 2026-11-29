@@ -1,0 +1,24 @@
+---
+import AreaDetail from '../../components/AreaDetail.astro';
+---
+<AreaDetail
+  name="Islington" slug="islington" postcodes="N1, N5, N7, N19"
+  region={{ name: 'North London', href: '/areas/north-london' }}
+  description="Letting agents in Islington: lettings, HMO and property management across N1, N5 and N7, with a named local manager. Book a free rental valuation."
+  intro="Islington combines Georgian squares, busy high streets and a short commute to the City. We let and manage flats, family houses and HMOs across Angel, Barnsbury, Canonbury, Highbury and the streets around them."
+  sections={[
+    { h: 'Who rents in Islington', p: [
+      'Islington is popular with young professionals who work in the City, Shoreditch and King’s Cross and want to walk or take one or two stops to the office. Couples and sharers make up a large part of the market, and families follow the green spaces such as Highbury Fields and the well-regarded primary schools.',
+      'Demand is steady through the year, with peaks in late summer when graduates start work and students arrive at the nearby universities.',
+    ]},
+    { h: 'The homes', p: [
+      'Barnsbury and Canonbury are known for their Georgian terraces and garden squares. Highbury and the streets off Holloway Road have larger Victorian houses, many converted into flats or let as shared houses. Around Angel and along the Regent’s Canal there are modern apartment buildings with concierge services.',
+      'Many Islington lets are flats in converted houses, so the condition of the building and the relationship with the freeholder matter as much as the flat itself.',
+    ]},
+    { h: 'Transport and amenities', p: [
+      'Angel is on the Northern line, and Highbury & Islington has the Victoria line, the Overground and trains into Moorgate. Caledonian Road, Holloway Road and Essex Road stations serve the rest of the borough, and King’s Cross St Pancras is close by for the Eurostar and national rail.',
+      'Upper Street and Camden Passage give the area its restaurants, theatres and independent shops, and the canal towpath offers a quiet route east and west.',
+    ]},
+  ]}
+  licensing="Islington Council has run additional licensing for smaller HMOs in recent years, alongside mandatory HMO licensing, so many shared houses here need a licence. We confirm the current requirements for every property and handle the application. (Current Islington schemes to confirm before launch.)"
+/>

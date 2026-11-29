@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { faqSchema, serviceSchema, breadcrumbSchema } from '../../data/schema';
+
+const crumbs = [{ href: '/landlords', label: 'Landlords' }, { href: '/landlords/lettings', label: 'Lettings' }];
+const faqs = [
+  { q: 'How long does it take to let a property in London?', a: 'A well-priced home in our areas usually agrees a let within a few weeks of going live. We will give you a realistic timescale for your property at the valuation. (Average days to let to confirm from our own figures.)' },
+  { q: 'Can I choose the tenant?', a: 'Yes. We present every serious applicant with their referencing results and our recommendation, and you make the final decision.' },
+  { q: 'Do I need to be fully managed?', a: 'No. You can choose let only and manage the tenancy yourself, or ask us to collect the rent. Many landlords move to <a href="/landlords/property-management">fully managed</a> later, and we can switch at any point.' },
+];
+const title = 'Letting Your Property in London | Bramstone Atthill';
+const description = 'From valuation to move-in: marketing, viewings, referencing and tenancy set-up for London landlords. See how Bramstone lets your property.';
+---
+<Base title={title} description={description} schema={[serviceSchema('Residential lettings', description, '/landlords/lettings'), faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="For landlords · Residential lettings" title="Let your London property" lead="We find, reference and move in the right tenant, with the paperwork done properly from the first day. Let only, rent collection or fully managed, the process starts the same way." />
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">The process</span>
+        <h2 style="margin-bottom:28px">From valuation to move-in, step by step.</h2>
+        <ol class="steps">
+          <li><div><h4>Rental valuation</h4><p>A local manager visits, looks at the property and recent lets nearby, and gives you a realistic rent with advice on presentation and furnishing.</p></div></li>
+          <li><div><h4>Preparing to let</h4><p>We check the gas safety record, EICR, EPC, alarms and any licence your borough requires, and arrange whatever is missing.</p></div></li>
+          <li><div><h4>Photography and marketing</h4><p>Professional photographs and a floorplan, then the listing goes live on Rightmove, Zoopla, our own website and to our list of registered applicants. (Portals to confirm.)</p></div></li>
+          <li><div><h4>Accompanied viewings</h4><p>Every viewing is accompanied by someone from our office, including evenings and Saturdays where it helps.</p></div></li>
+          <li><div><h4>Offers and referencing</h4><p>We negotiate offers, then reference each tenant for identity, income, affordability, previous landlord and credit history, and carry out Right to Rent checks.</p></div></li>
+          <li><div><h4>Tenancy set-up</h4><p>We prepare the tenancy agreement, collect the first month's rent and deposit, and register the deposit with a government-approved scheme.</p></div></li>
+          <li><div><h4>Inventory and move-in</h4><p>An independent inventory is taken, the tenant is checked in, keys are handed over and meter readings are passed to the suppliers and the council.</p></div></li>
+        </ol>
+      </div>
+      <aside class="aside sticky">
+        <h3>Where your property is advertised</h3>
+        <ul class="ticks" style="margin:14px 0 18px">
+          <li>Rightmove and Zoopla</li>
+          <li>Our own website, with its own page</li>
+          <li>Our list of registered tenants</li>
+          <li>Relocation agents and local employers</li>
+        </ul>
+        <p class="small">Listing channels to confirm with the agency.</p>
+        <a class="btn btn--primary" href="/valuation">Book a rental valuation</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><span class="eyebrow">Referencing</span><h2>Tenants checked properly before they move in.</h2></div>
+        <p class="muted">Good referencing is the best protection a landlord has. We do not rely on a single credit score.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Income and affordability</h3><p>We confirm employment and income, and check the rent is affordable on the tenant's own earnings or with a suitable guarantor.</p></div>
+        <div class="card"><h3>Previous landlord</h3><p>We contact the current or last landlord or agent to confirm rent was paid on time and the property was looked after.</p></div>
+        <div class="card"><h3>Identity and Right to Rent</h3><p>We verify identity and check every adult occupier's right to rent in the UK, and keep the records the law requires.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">After the let</span>
+      <h2 style="margin-bottom:16px">Want us to look after it too?</h2>
+      <p class="lead" style="margin-bottom:24px">Our <a href="/landlords/property-management">fully managed service</a> covers rent collection, repairs, inspections and compliance, with one named manager.</p>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

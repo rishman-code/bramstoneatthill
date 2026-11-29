@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { site } from '../data/site';
+import { agentSchema, breadcrumbSchema } from '../data/schema';
+const crumbs = [{ href: '/contact', label: 'Contact' }];
+---
+<Base title="Contact Bramstone Atthill | London Letting Agents" description="Contact Bramstone Atthill's London lettings and property management team by phone, email or our enquiry form. 24/7 emergency repairs line for tenants." schema={[agentSchema(), breadcrumbSchema(crumbs)]}>
+  <section class="section" style="padding-top:64px">
+    <div class="wrap split split--form">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/contact">Contact</a></nav>
+        <span class="eyebrow">Contact</span>
+        <h1 style="margin-bottom:20px">Talk to the <em>team.</em></h1>
+        <p class="lead">Call, email or send a message. A member of the team replies within one working day.</p>
+        <div class="grid-2" style="margin-top:36px">
+          <div><h4 style="margin-bottom:6px">Phone</h4><p><a href={site.phoneHref}>{site.phone}</a></p></div>
+          <div><h4 style="margin-bottom:6px">Email</h4><p><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+          <div><h4 style="margin-bottom:6px">Office</h4><p>{site.address.line1}<br />{site.address.locality} {site.address.postcode}</p></div>
+          <div><h4 style="margin-bottom:6px">Opening hours</h4><p>{site.hours}</p></div>
+          <div><h4 style="margin-bottom:6px">Tenants: emergency repairs</h4><p>24 hours a day on <a href={`tel:${site.emergencyPhone.replace(/\s/g, '')}`}>{site.emergencyPhone}</a></p></div>
+        </div>
+        <div style="margin-top:28px">
+          <Placeholder>office address, phone, email and hours, written exactly as on the Google Business Profile, plus a map.</Placeholder>
+        </div>
+      </div>
+      <div class="sticky"><EnquiryForm /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+interface Props { title?: string; text?: string; primary?: { href: string; label: string }; secondary?: { href: string; label: string } }
+const {
+  title = 'Thinking of letting your property?',
+  text = 'Book a free rental valuation with a manager who knows your street.',
+  primary = { href: '/valuation', label: 'Book a rental valuation' },
+  secondary = { href: '/landlords/fees', label: 'See our fees' },
+} = Astro.props;
+---
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--brass" href={primary.href}>{primary.label}</a>
+      {secondary && <a class="btn btn--outline-dark" href={secondary.href}>{secondary.label}</a>}
+    </div>
+  </div>
+</section>

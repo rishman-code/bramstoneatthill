@@ -1,0 +1,43 @@
+---
+import Logo from './Logo.astro';
+import { site, services } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <Logo dark />
+        <p style="margin-top:18px">Lettings and property management across North, North West and Central London.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>{services.map((s) => <li><a href={s.href}>{s.nav}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/areas">Areas we cover</a></li>
+          <li><a href="/landlords/fees">Fees</a></li>
+          <li><a href="/tenants">Tenants</a></li>
+          <li><a href="/guides/renters-rights-act">Renters' Rights Act guide</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.address.line1}</li>
+          <li>{site.hours}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© {year} Bramstone Atthill. Registered in England and Wales. Company number {site.companyNumber}. <a href="/privacy">Privacy</a></span>
+      {site.placeholdersPending && <span class="footer__note">* Memberships, phone, email, address and fees are placeholders to confirm</span>}
+    </div>
+  </div>
+</footer>

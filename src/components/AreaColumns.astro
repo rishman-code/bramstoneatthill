@@ -1,0 +1,14 @@
+---
+import { regions } from '../data/site';
+---
+<div class="area-cols">
+  {regions.map((r) => (
+    <div class="area-col">
+      <h3><a href={r.href}>{r.name}</a></h3>
+      <ul>
+        {r.areas.map((a) => <li>{a.slug ? <a href={`/areas/${a.slug}`}>{a.name}</a> : a.name}</li>)}
+      </ul>
+      <a class="link-arrow" href={r.href}>{r.name} →</a>
+    </div>
+  ))}
+</div>

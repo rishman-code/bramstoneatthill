@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceGrid from '../../components/ServiceGrid.astro';
+import Promises from '../../components/Promises.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { breadcrumbSchema } from '../../data/schema';
+const crumbs = [{ href: '/landlords', label: 'Landlords' }];
+---
+<Base title="Landlord Services London | Bramstone Atthill" description="Lettings, full property management, HMO, block, short-let and commercial services for London landlords, with fees, guides and a free rental valuation." schema={breadcrumbSchema(crumbs)}>
+  <PageHero crumbs={crumbs} eyebrow="For landlords" title="Landlord services in London" lead="Whether you own one flat or a portfolio, you deal with one local team and one named manager. Choose the level of help you need, and change it whenever you like." />
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Services</span><h2>How we can help.</h2></div>
+      <ServiceGrid />
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><span class="eyebrow">Guides and fees</span><h2>Know where you stand.</h2></div>
+        <p class="muted">London lettings law changes often. These pages explain what you need to know, in plain English.</p>
+      </div>
+      <div class="grid-3">
+        <a class="card" href="/landlords/fees"><h3>Our fees</h3><p>Every fee for every service level, including VAT, on one page.</p><span class="more">See fees →</span></a>
+        <a class="card" href="/guides/renters-rights-act"><h3>Renters' Rights Act</h3><p>What has changed for London landlords, and what you need to do.</p><span class="more">Read the guide →</span></a>
+        <a class="card" href="/guides/landlord-compliance-london"><h3>Landlord compliance checklist</h3><p>Gas, electrical, EPC, deposits, Right to Rent, alarms and licensing.</p><span class="more">Read the checklist →</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap"><div class="section-head"><span class="eyebrow">Our promises</span><h2>Why landlords stay with us.</h2></div><Promises /></div>
+  </section>
+  <CtaBand />
+</Base>

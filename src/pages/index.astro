@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Facade from '../components/Facade.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import AreaColumns from '../components/AreaColumns.astro';
+import Listings from '../components/Listings.astro';
+import Promises from '../components/Promises.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { agentSchema } from '../data/schema';
+---
+<Base
+  title="Letting Agents in London | Bramstone Atthill"
+  description="Bramstone Atthill lets and manages homes across London for landlords who want good tenants, steady rent and full compliance. Book a free rental valuation."
+  schema={agentSchema()}
+>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="eyebrow">London letting agents · Lettings · Management</span>
+        <h1>London letting and property management, <em>done properly.</em></h1>
+        <p class="lead">Residential lettings, full property management, blocks, HMOs, short lets and commercial property, from Hampstead to Kensington. One named manager for every home.</p>
+        <div class="search" data-search>
+          <div class="search__tabs" role="tablist" aria-label="What are you looking for?">
+            <button class="search__tab" role="tab" type="button" aria-selected="true" data-tab="rent">To rent</button>
+            <button class="search__tab" role="tab" type="button" aria-selected="false" data-tab="let">Let my property</button>
+          </div>
+          <form class="search__row" action="/to-rent" method="get" data-panel="rent">
+            <label class="hp" for="q">Area, street or postcode</label>
+            <input id="q" name="q" placeholder="Area, street or postcode" />
+            <label class="hp" for="max">Maximum price</label>
+            <select id="max" name="max">
+              <option value="">Any price</option>
+              <option value="2000">Up to £2,000 pcm</option>
+              <option value="3000">Up to £3,000 pcm</option>
+              <option value="4000">Up to £4,000 pcm</option>
+              <option value="6000">Up to £6,000 pcm</option>
+            </select>
+            <button class="btn btn--primary" type="submit">Search homes</button>
+          </form>
+          <form class="search__row" action="/valuation" method="get" data-panel="let" hidden>
+            <label class="hp" for="pc">Your property postcode</label>
+            <input id="pc" name="postcode" placeholder="Your property postcode" />
+            <span></span>
+            <button class="btn btn--primary" type="submit">Get a valuation</button>
+          </form>
+        </div>
+      </div>
+      <Facade kind="terrace" label="Illustration of a Georgian terrace with a brass front door" />
+    </div>
+  </section>
+
+  <TrustStrip />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">What we do</span>
+          <h2>Six services, one team that knows your building.</h2>
+        </div>
+        <p class="muted">Whether you own one flat or a whole block, you deal with the same local office and a manager who knows the property.</p>
+      </div>
+      <ServiceGrid />
+    </div>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap areas">
+      <div>
+        <span class="eyebrow">Where we work</span>
+        <h2>North, North West and Central London.</h2>
+        <p class="muted">Our managers live and work in the neighbourhoods they look after.</p>
+        <p><a class="link-arrow" href="/areas">All areas we cover →</a></p>
+      </div>
+      <AreaColumns />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Available now</span>
+          <h2>Homes to rent</h2>
+        </div>
+        <p style="text-align:right"><a class="link-arrow" href="/to-rent">View all homes →</a></p>
+      </div>
+      <Listings />
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap why">
+      <div>
+        <span class="eyebrow">Why landlords stay with us</span>
+        <blockquote>“Your tenants have one person to call, <em>and that person answers.</em>”</blockquote>
+        <p class="small muted" style="margin-top:20px">Placeholder testimonial, to replace with a real landlord quote.</p>
+      </div>
+      <Promises />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>[00] years</b><span>Managing London homes (to confirm)</span></div>
+        <div class="stat"><b>[000]</b><span>Properties under management (to confirm)</span></div>
+        <div class="stat"><b>[4.9]</b><span>Average Google review score (to confirm)</span></div>
+        <div class="stat"><b>24/7</b><span>Emergency repairs line for tenants</span></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script>
+  const root = document.querySelector('[data-search]');
+  root?.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      root.querySelectorAll('[data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+    });
+  });
+</script>

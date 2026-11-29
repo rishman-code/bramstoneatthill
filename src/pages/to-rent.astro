@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Listings from '../components/Listings.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { breadcrumbSchema } from '../data/schema';
+const crumbs = [{ href: '/to-rent', label: 'To rent' }];
+---
+<Base title="Flats & Houses to Rent in London | Bramstone Atthill" description="Flats and houses to rent across North, North West and Central London, from studios to family homes. Let and managed by Bramstone Atthill." schema={breadcrumbSchema(crumbs)}>
+  <PageHero crumbs={crumbs} eyebrow="For tenants" title="Flats and houses to rent in London" lead="Homes across North, North West and Central London, each looked after by a named property manager for the length of your tenancy." cta={false}>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/contact?type=tenant">Register for new homes</a>
+      <a class="btn btn--outline" href="/tenants">Renting with us</a>
+    </div>
+  </PageHero>
+  <section class="section">
+    <div class="wrap">
+      <Placeholder label="Listings to connect">this page will show live listings from the agency's property software (for example Reapit, Alto or Jupix), with filter pages such as /to-rent/studio, /to-rent/1-bed and /to-rent/kensington. The homes below are examples only.</Placeholder>
+      <div style="margin-top:32px"><Listings /></div>
+    </div>
+  </section>
+</Base>

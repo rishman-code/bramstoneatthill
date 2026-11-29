@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { faqSchema, serviceSchema, breadcrumbSchema } from '../data/schema';
+
+const crumbs = [{ href: '/short-lets', label: 'Short lets' }];
+const faqs = [
+  { q: "What is London's 90-night rule?", a: 'In Greater London, a home can be let as short-term holiday accommodation for up to 90 nights in a calendar year without planning permission. Beyond that, you need planning permission for a change of use. We track nights across every platform so you stay within the limit.' },
+  { q: 'Can I short let a leasehold flat?', a: 'Many London leases restrict short lets or business use, and some mortgages and insurance policies do too. We ask to see the lease and check these points before taking on a property.' },
+  { q: 'Is a short let more profitable than a normal tenancy?', a: 'Sometimes. Nightly rates are higher, but so are cleaning, furnishing, platform fees and empty nights, and the 90-night limit caps holiday letting. Many owners combine short stays with medium lets of one to six months to corporate and relocation guests. We will model both against an assured tenancy for your property.' },
+];
+const title = 'Short Lets London | Serviced Short-Term Rentals';
+const description = 'Short-let management for London owners, and furnished short-term flats for tenants. Pricing, cleaning, guest vetting and the 90-night rule handled.';
+---
+<Base title={title} description={description} schema={[serviceSchema('Short-let management', description, '/short-lets'), faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Short lets · Owners and guests" title="Short lets in London" lead="Furnished stays of a few weeks to a few months, run properly. For owners, we handle pricing, guests, cleaning and the rules. For guests, we offer well-kept homes in North, North West and Central London.">
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#owners">I own a property</a>
+      <a class="btn btn--outline" href="#guests">I'm looking for a short let</a>
+    </div>
+  </PageHero>
+
+  <section class="section" id="owners">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="eyebrow">For owners</span>
+        <h2 style="margin-top:0">Short-let management, without the late-night calls.</h2>
+        <ul class="ticks">
+          <li>Listings written, photographed and published on the right platforms</li>
+          <li>Dynamic pricing that follows demand, seasons and local events</li>
+          <li>Guest vetting and identity checks before every booking</li>
+          <li>Check-in, key handling and a local contact during each stay</li>
+          <li>Professional cleaning and hotel-standard linen between guests</li>
+          <li>Maintenance and restocking, reported on a monthly statement</li>
+          <li>Nights tracked against the 90-night limit</li>
+        </ul>
+        <Placeholder>which platforms listings go on (for example Airbnb, Booking.com, corporate housing partners) and the short-let fee.</Placeholder>
+        <h2>The rules we work within</h2>
+        <p>London has its own rules for short lets. Homes can be let for up to 90 nights a year as holiday accommodation without planning permission. Leases, mortgages and insurance may add restrictions. Fire safety, gas safety and electrical safety still apply. We check all of this before the first guest arrives.</p>
+        <h2>Short let or assured tenancy?</h2>
+        <p>A short let can earn more per night, but costs and empty nights are higher, and income is less predictable. An assured tenancy gives steady monthly rent with lower running costs. Many owners use medium-term lets of one to six months as a middle route. At your valuation we compare the likely net income from each so you can decide on numbers, not guesswork.</p>
+      </div>
+      <aside class="aside sticky">
+        <h3>What could your flat earn?</h3>
+        <p>We will compare short-let, medium-let and long-let income for your property.</p>
+        <a class="btn btn--primary" href="/valuation?service=short-lets">Book a valuation</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--stone" id="guests">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><span class="eyebrow">For guests</span><h2>Short-term flats to rent in London.</h2></div>
+        <p class="muted">Furnished homes for stays of a few weeks to a few months, ideal for relocations, renovations and long projects. Bills, Wi-Fi and cleaning included.</p>
+      </div>
+      <Placeholder label="Listings to connect">short-let listings will appear here once the property feed is set up.</Placeholder>
+      <div class="btn-row" style="margin-top:24px">
+        <a class="btn btn--primary" href="/contact?type=short-lets">Tell us what you need</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <span class="eyebrow">Questions</span>
+      <h2 style="margin-bottom:28px">Short let FAQs</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

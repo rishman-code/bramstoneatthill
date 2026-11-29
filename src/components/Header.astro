@@ -1,0 +1,46 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/to-rent', label: 'Rent' },
+  { href: '/landlords', label: 'Let & manage' },
+  { href: '/block-management', label: 'Block & HMO' },
+  { href: '/short-lets', label: 'Short lets' },
+  { href: '/commercial', label: 'Commercial' },
+  { href: '/areas', label: 'Areas' },
+  { href: '/about', label: 'About' },
+];
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+<div class="utility">
+  <div class="wrap">
+    <span class="utility__tag">Lettings and property management across North, North West and Central London</span>
+    <nav aria-label="Quick links">
+      <a href={site.phoneHref}>{site.phone}</a>
+      <a href="/tenants#repairs">Report a repair</a>
+      <a href="/contact?type=landlord-login">Landlord login</a>
+      <a href="/contact?type=tenant-login">Tenant login</a>
+    </nav>
+  </div>
+</div>
+<header class="header" data-open="false">
+  <div class="wrap">
+    <Logo />
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {links.map((l) => <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      <a class="btn btn--primary" href="/valuation" style="color:#fff">Book a valuation</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const header = document.querySelector('.header');
+  const btn = header?.querySelector('.nav-toggle');
+  btn?.addEventListener('click', () => {
+    const open = header!.getAttribute('data-open') === 'true';
+    header!.setAttribute('data-open', String(!open));
+    btn.setAttribute('aria-expanded', String(!open));
+    btn.textContent = open ? 'Menu' : 'Close';
+  });
+</script>
