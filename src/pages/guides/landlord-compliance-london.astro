@@ -1,9 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { breadcrumbSchema } from '../../data/schema';
-const crumbs = [{ href: '/landlords', label: 'Landlords' }, { href: '/guides/landlord-compliance-london', label: 'Compliance checklist' }];
+import Guide from '../../layouts/Guide.astro';
 const items = [
   ['Gas safety', 'An annual check of every gas appliance by a Gas Safe registered engineer. Give tenants a copy before they move in and within 28 days of each check.'],
   ['Electrical safety (EICR)', 'An Electrical Installation Condition Report at least every five years, with any remedial work completed within 28 days. Give tenants a copy.'],
@@ -12,19 +8,13 @@ const items = [
   ['Right to Rent', 'Check and record that every adult occupier has the right to rent in the UK before the tenancy starts.'],
   ['Smoke and carbon monoxide alarms', 'A smoke alarm on every storey, a carbon monoxide alarm in any room with a fixed combustion appliance (except gas cookers), tested on the first day of the tenancy.'],
   ['Licensing', 'Mandatory HMO licences apply everywhere. Many London boroughs also run additional HMO and selective licensing. Check your borough before letting.'],
-  ['How to Rent guide and tenancy information', 'Give tenants the required government information and the landlord’s contact details at the start of the tenancy.'],
+  ['Tenancy information', 'Give tenants the government’s Renters’ Rights Act Information Sheet or a written tenancy statement, and the landlord’s contact details.'],
   ['Legionella risk assessment', 'Assess the risk from water systems and keep a record.'],
 ];
 ---
-<Base title="Landlord Compliance Checklist London | Bramstone Atthill" description="The London landlord compliance checklist: gas safety, EICR, EPC, deposits, Right to Rent, alarms, licensing and more." schema={breadcrumbSchema(crumbs)}>
-  <PageHero crumbs={crumbs} eyebrow="Landlord guide" title="London landlord compliance checklist" lead="Every legal duty a London landlord has before and during a tenancy, on one page." cta={false} />
-  <section class="section">
-    <div class="wrap narrow">
-      <p class="small muted">General information, not legal advice. Last reviewed: November 2026.</p>
-      <ol class="steps">
-        {items.map(([h, p]) => <li><div><h4>{h}</h4><p>{p}</p></div></li>)}
-      </ol>
-    </div>
-  </section>
-  <CtaBand title="Want this handled for you?" text="Our fully managed landlords never chase a certificate again." primary={{ href: '/valuation', label: 'Book a rental valuation' }} secondary={{ href: '/landlords/property-management', label: 'Property management' }} />
-</Base>
+<Guide slug="landlord-compliance-london" lead="Every legal duty a London landlord has before and during a tenancy, on one page." related={['renters-rights-act-key-dates', 'epc-c-2030', 'landlord-database-and-ombudsman']}>
+  <ol class="steps">
+    {items.map(([h, p]) => <li><div><h4>{h}</h4><p>{p}</p></div></li>)}
+  </ol>
+  <p>New duties are on the way, including registering on the landlord database and meeting EPC C by 2030. See our <a href="/guides/renters-rights-act-key-dates">key dates timeline</a>.</p>
+</Guide>

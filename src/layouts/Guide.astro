@@ -1,0 +1,62 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { site } from '../data/site';
+import { guideBySlug, guides } from '../data/guides';
+import { breadcrumbSchema, faqSchema } from '../data/schema';
+
+interface Props {
+  slug: string;
+  lead: string;
+  faqs?: { q: string; a: string }[];
+  related?: string[];
+}
+const { slug, lead, faqs = [], related = [] } = Astro.props;
+const g = guideBySlug(slug);
+const crumbs = [{ href: '/guides', label: 'Guides' }, { href: `/guides/${slug}`, label: g.title.split(':')[0] }];
+const relatedGuides = (related.length ? related.map(guideBySlug) : guides.filter((x) => x.slug !== slug && x.topic === g.topic)).slice(0, 3);
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: g.title,
+  description: g.description,
+  dateModified: '2026-11-29',
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  mainEntityOfPage: new URL(`/guides/${slug}`, site.url).href,
+};
+const schema = [breadcrumbSchema(crumbs), article, ...(faqs.length ? [faqSchema(faqs)] : [])];
+---
+<Base title={g.seoTitle} description={g.description} schema={schema}>
+  <PageHero crumbs={crumbs} eyebrow={`Landlord guide · ${g.topic}`} title={g.title} lead={lead} cta={false} />
+  <section class="section">
+    <div class="wrap narrow prose guide">
+      <p class="small muted">General information for landlords in England, not legal or tax advice. Last reviewed {g.updated}.</p>
+      <slot />
+    </div>
+  </section>
+  {faqs.length > 0 && (
+    <section class="section section--white">
+      <div class="wrap narrow">
+        <span class="eyebrow">Questions</span>
+        <h2 style="margin-bottom:28px">Frequently asked questions</h2>
+        <Faq items={faqs} />
+      </div>
+    </section>
+  )}
+  {relatedGuides.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Keep reading</span><h2>Related guides</h2></div>
+        <div class="grid-3">
+          {relatedGuides.map((r) => (
+            <a class="card" href={`/guides/${r.slug}`}><h3>{r.title}</h3><p>{r.description}</p><span class="more">Read the guide →</span></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <CtaBand title="Let us keep you on the right side of the rules." text="Our managed landlords have every notice, certificate and deadline handled for them." primary={{ href: '/valuation', label: 'Book a rental valuation' }} secondary={{ href: '/landlords/property-management', label: 'Property management' }} />
+</Base>

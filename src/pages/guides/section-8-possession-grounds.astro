@@ -1,0 +1,55 @@
+---
+import Guide from '../../layouts/Guide.astro';
+const grounds = [
+  ['Selling the property (ground 1A)', '4 months', 'Cannot be used in the first 12 months of a tenancy. You cannot re-let or market the property to let for 12 months after the notice date.'],
+  ['You or a close family member moving in (ground 1)', '4 months', 'Cannot be used in the first 12 months. The same 12-month restriction on re-letting applies.'],
+  ['Serious rent arrears (ground 8)', '4 weeks', 'At least three months’ rent owed (13 weeks if rent is paid weekly) when notice is served and at the hearing. Mandatory: the court must grant possession if proved.'],
+  ['Persistent arrears and other rent grounds (grounds 10 and 11)', '4 weeks', 'Discretionary: the court decides whether it is reasonable to grant possession.'],
+  ['Anti-social behaviour (ground 7A and ground 14)', 'Immediate to 2 weeks', 'Court proceedings can begin quickly for serious anti-social behaviour or criminal convictions.'],
+  ['Breach of tenancy terms (ground 12)', '2 weeks', 'Discretionary. Keep clear evidence of the breach and any warnings given.'],
+];
+const faqs = [
+  { q: 'Can I still use section 21?', a: 'No. Section 21 was abolished in England on 1 May 2026. Possession now needs one of the grounds in section 8 of the Housing Act 1988, as amended by the Renters’ Rights Act.' },
+  { q: 'How much notice do I need to give to sell my property?', a: 'Four months, using the selling ground. You cannot use it in the first 12 months of a tenancy, and you must not re-let the property for 12 months after serving notice.' },
+  { q: 'How much rent arrears do I need for mandatory possession?', a: 'At least three months’ rent (or 13 weeks for weekly tenancies) must be owed both when you serve notice and at the court hearing. The notice period is four weeks.' },
+  { q: 'What happens if I misuse a possession ground?', a: 'Councils can fine landlords who use a ground falsely, for example claiming to sell and then re-letting within the restricted period, and tenants can apply for a rent repayment order.' },
+];
+---
+<Guide slug="section-8-possession-grounds" lead="With section 21 gone, every landlord who needs a property back must rely on a reason set out in law. Here are the grounds London landlords use most, the notice each needs and the traps to avoid." faqs={faqs} related={['renters-rights-act-key-dates', 'rent-increases-section-13', 'renters-rights-act']}>
+  <h2 style="margin-top:0">What changed on 1 May 2026</h2>
+  <p>Before May 2026, a landlord could end an assured shorthold tenancy with two months' notice under section 21 without giving a reason. That route has gone. Possession now depends on proving a ground under section 8, and the court checks the evidence.</p>
+  <p>The Renters' Rights Act added new grounds for landlords who want to sell or move in, raised the threshold for the main rent arrears ground and lengthened several notice periods.</p>
+
+  <h2>The main grounds and notice periods</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Ground</th><th>Notice</th><th>Key rules</th></tr></thead>
+      <tbody>
+        {grounds.map(([g, n, r]) => <tr><td><strong>{g}</strong></td><td>{n}</td><td>{r}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">This is a summary of the most used grounds. There are others, for example for student lets, employees and supported housing.</p>
+
+  <h2>Selling or moving in</h2>
+  <p>These are the grounds that replace most section 21 notices. They are mandatory, so the court must grant possession if you prove the ground. But they come with conditions:</p>
+  <ul>
+    <li>You cannot use them in the first 12 months of a tenancy.</li>
+    <li>You must give at least four months' notice.</li>
+    <li>After serving notice you cannot re-let or market the home to let for 12 months.</li>
+  </ul>
+  <p>Keep evidence of your plans, such as an agent's sale instruction or the family member's circumstances. If the tenant disputes the ground, you will need it.</p>
+
+  <h2>Rent arrears</h2>
+  <p>The mandatory arrears ground now needs at least three months' rent owed, up from two, at both the date of notice and the hearing. Notice is four weeks. Payments of Universal Credit that are due but not yet paid do not count towards the arrears.</p>
+  <p>Good rent collection and early contact with tenants matter more than ever, because you cannot fall back on section 21 if arrears build up.</p>
+
+  <h2>Before you serve notice</h2>
+  <ol>
+    <li>Check the property is registered on the landlord database once your region's window has closed. Most grounds cannot be used for an unregistered property.</li>
+    <li>Make sure the deposit is protected and the prescribed information was served.</li>
+    <li>Check you gave the tenant the required documents, including gas safety, EPC and the Information Sheet.</li>
+    <li>Use the correct prescribed form and calculate the dates carefully. A wrong date can mean starting again.</li>
+  </ol>
+  <p>Possession is now a legal process that rewards careful records. Our <a href="/landlords/property-management">property management team</a> keeps those records as standard and works with specialist solicitors when a case goes to court.</p>
+</Guide>

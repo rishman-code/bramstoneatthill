@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { guides } from '../../data/guides';
+import { breadcrumbSchema } from '../../data/schema';
+import { site } from '../../data/site';
+const crumbs = [{ href: '/guides', label: 'Guides' }];
+const topics = ['Renters’ Rights Act', 'Standards', 'Compliance', 'Tax'] as const;
+const list = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: new URL(`/guides/${g.slug}`, site.url).href })),
+};
+---
+<Base title="Landlord Guides: Renters' Rights Act, EPC and Compliance | Bramstone Atthill" description="Plain-English guides for London landlords: the Renters' Rights Act, key dates, section 8, rent increases, the landlord database, EPC C by 2030, Decent Homes and Making Tax Digital." schema={[breadcrumbSchema(crumbs), list]}>
+  <PageHero crumbs={crumbs} eyebrow="Landlord guides" title="Guides for London landlords" lead="The rules for letting a home in England are changing more than they have in a generation. These guides explain what has changed, what is coming and the dates to put in your diary." cta={false} />
+  {topics.map((t) => (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>{t}</h2></div>
+        <div class="grid-3">
+          {guides.filter((g) => g.topic === t).map((g) => (
+            <a class="card" href={`/guides/${g.slug}`}><h3>{g.title}</h3><p>{g.description}</p><span class="more">Read the guide →</span></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <CtaBand title="Rather we kept track for you?" text="Our managed landlords have every notice, certificate and deadline handled for them." primary={{ href: '/valuation', label: 'Book a rental valuation' }} secondary={{ href: '/landlords/property-management', label: 'Property management' }} />
+</Base>

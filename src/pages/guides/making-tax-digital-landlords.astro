@@ -1,0 +1,40 @@
+---
+import Guide from '../../layouts/Guide.astro';
+const rows = [
+  ['6 April 2026', 'Over £50,000', '2024 to 2025'],
+  ['6 April 2027', 'Over £30,000', '2025 to 2026'],
+  ['6 April 2028', 'Over £20,000', '2026 to 2027'],
+];
+const faqs = [
+  { q: 'Does Making Tax Digital apply to landlords?', a: 'Yes. Making Tax Digital for Income Tax applies to individual landlords and sole traders whose qualifying income is above the threshold. It does not apply to properties owned through a limited company.' },
+  { q: 'What income counts towards the threshold?', a: 'Your qualifying income is your total income from property and self-employment before expenses. For jointly owned property, you count your own share.' },
+  { q: 'What do I have to do differently?', a: 'Keep digital records using compatible software and send HMRC a short update every quarter, then finalise your figures after the tax year ends.' },
+];
+---
+<Guide slug="making-tax-digital-landlords" lead="Making Tax Digital for Income Tax changes how landlords keep records and report to HMRC. It started in April 2026 for the highest earners and reaches more landlords each year." faqs={faqs} related={['renters-rights-act-key-dates', 'landlord-compliance-london', 'epc-c-2030']}>
+  <h2 style="margin-top:0">Who has to join, and when</h2>
+  <p>You must use Making Tax Digital if your qualifying income from property and self-employment is above the threshold in the tax year shown.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>You must start from</th><th>If qualifying income is</th><th>In the tax year</th></tr></thead>
+      <tbody>
+        {rows.map(([a, b, c]) => <tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p>HMRC checks your tax return and writes to you if you need to join.</p>
+
+  <h2>What counts as qualifying income</h2>
+  <p>It is the total of your property income and self-employment income before expenses, not your profit. A London landlord letting a single flat at £2,600 a month has rent of £31,200 a year, so they would need to join from April 2027 even if their profit is much lower. For jointly owned property, you count your own share.</p>
+
+  <h2>What changes</h2>
+  <ul>
+    <li><strong>Digital records.</strong> Keep income and expenses in software that works with Making Tax Digital.</li>
+    <li><strong>Quarterly updates.</strong> Send HMRC a summary every three months.</li>
+    <li><strong>End of year.</strong> Finalise your figures and claim any allowances after the tax year ends.</li>
+  </ul>
+
+  <h2>How a managing agent helps</h2>
+  <p>Clear monthly statements, with every pound of rent and every expense itemised, make quarterly updates simple. Our <a href="/landlords/property-management">fully managed landlords</a> get exactly that, ready to hand to their accountant or import into their software.</p>
+  <p class="small muted">We are not tax advisers. Speak to an accountant about your own position.</p>
+</Guide>

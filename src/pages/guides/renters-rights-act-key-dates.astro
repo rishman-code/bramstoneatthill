@@ -1,0 +1,68 @@
+---
+import Guide from '../../layouts/Guide.astro';
+const dates = [
+  ['27 December 2025', 'In force', 'Councils gained new powers to investigate landlords and request documents.'],
+  ['1 May 2026', 'In force', 'Section 21 abolished. Tenancies became assured periodic tenancies. One rent increase a year through section 13. Rent in advance capped at one month. Bidding wars, and discrimination against families and people on benefits, banned. Tenants can ask to keep a pet.'],
+  ['1 May 2026', 'In force', 'Maximum civil penalties for the most serious housing offences rose from £30,000 to £40,000, and rent repayment orders were extended and doubled.'],
+  ['31 May 2026', 'Passed', 'Deadline to give existing tenants the government Information Sheet, or a written summary of terms for verbal tenancies.'],
+  ['Late 2026 to 2027', 'Rolling out', 'Private Rented Sector Database opens region by region. Every landlord, and every property they let, must be registered.'],
+  ['2028 (expected)', 'Planned', 'Joining the new Private Rented Sector Landlord Ombudsman becomes compulsory for landlords.'],
+  ['1 October 2030', 'Confirmed policy', 'Privately rented homes must meet the new minimum energy standard, equivalent to EPC C, unless exempt.'],
+  ['2035', 'Confirmed policy', 'The Decent Homes Standard applies to privately rented homes.'],
+  ['To be announced', 'Planned', 'Awaab’s Law (fixed timescales for damp, mould and other hazards) extended to private renting, after consultation.'],
+];
+const faqs = [
+  { q: "When did the Renters' Rights Act come into force?", a: 'The main tenancy changes took effect on 1 May 2026. That is when section 21 ended and existing tenancies became periodic. Other parts, such as the landlord database and ombudsman, are being introduced in stages.' },
+  { q: 'Do I need a new tenancy agreement for existing tenants?', a: 'No. Existing written tenancies continued under the new rules. Landlords had to give existing tenants the government Information Sheet by 31 May 2026. If a tenancy was agreed verbally, you needed to give a written summary of its terms.' },
+  { q: 'When do London landlords need to register on the database?', a: 'The database is opening region by region from late 2026, with each region given a window to register. London is expected to follow in 2027. We will confirm the exact window for our landlords and register their properties for them.' },
+];
+---
+<Guide slug="renters-rights-act-key-dates" lead="The Renters' Rights Act is being introduced in stages. Here is every date that matters for London landlords, what has already happened and what is still to come." faqs={faqs} related={['renters-rights-act', 'landlord-database-and-ombudsman', 'section-8-possession-grounds']}>
+  <h2 style="margin-top:0">The timeline at a glance</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Status</th><th>What changes</th></tr></thead>
+      <tbody>
+        {dates.map(([d, s, w]) => <tr><td><strong>{d}</strong></td><td>{s}</td><td>{w}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>1 May 2026: the big switch</h2>
+  <p>This is the date most landlords will remember. From 1 May 2026:</p>
+  <ul>
+    <li><strong>Section 21 ended.</strong> You can no longer end a tenancy without a reason. To get a property back you need one of the grounds in section 8. See our guide to <a href="/guides/section-8-possession-grounds">the section 8 grounds</a>.</li>
+    <li><strong>Fixed terms ended.</strong> New and existing assured shorthold tenancies became assured periodic tenancies that roll on month by month. Tenants can leave with two months' notice.</li>
+    <li><strong>Rent increases follow one route.</strong> Once a year, using a section 13 notice with at least two months' notice. Rent review clauses no longer work. Read <a href="/guides/rent-increases-section-13">how rent increases work now</a>.</li>
+    <li><strong>No bidding wars.</strong> Landlords and agents must not ask for or accept offers above the advertised rent.</li>
+    <li><strong>One month's rent in advance, at most.</strong></li>
+    <li><strong>Pets.</strong> Tenants can ask to keep a pet. You must reply within 28 days and can only refuse for a good reason.</li>
+    <li><strong>No blanket bans.</strong> Refusing tenants because they have children or receive benefits is unlawful.</li>
+  </ul>
+
+  <h2>31 May 2026: the Information Sheet</h2>
+  <p>Landlords with existing tenants had until 31 May 2026 to give each tenant the government's Information Sheet explaining the changes. If you missed it, give it now and keep proof of when and how it was sent. Councils can fine landlords who do not comply.</p>
+
+  <h2>Late 2026 into 2027: the landlord database</h2>
+  <p>The new Private Rented Sector Database is opening region by region, and London is expected in 2027. Once your region opens you will need to register yourself and each property, pay an annual fee and keep the details up to date. You will not be able to use most possession grounds for a property that should be registered but is not. Read more in our guide to <a href="/guides/landlord-database-and-ombudsman">the database and ombudsman</a>.</p>
+
+  <h2>2028: the landlord ombudsman</h2>
+  <p>A new ombudsman for private landlords is planned, with membership expected to become compulsory in 2028. Tenants will be able to take complaints to it, and it will be able to order a landlord to apologise, put things right or pay compensation.</p>
+
+  <h2>2030 and 2035: property standards</h2>
+  <p>Two standards will shape how London rental homes are maintained over the next decade:</p>
+  <ul>
+    <li><strong>Energy efficiency by 1 October 2030.</strong> Rented homes must reach the new standard, equivalent to EPC C, with a cost cap of £10,000 per property. See <a href="/guides/epc-c-2030">EPC C by 2030</a>.</li>
+    <li><strong>The Decent Homes Standard from 2035.</strong> Private rentals will have to meet the same standard as social housing. See <a href="/guides/decent-homes-standard">the Decent Homes Standard</a>.</li>
+  </ul>
+
+  <h2>What to do now</h2>
+  <ol>
+    <li>Check every tenant has had the Information Sheet and you have proof.</li>
+    <li>Diarise each tenancy's next possible rent increase date.</li>
+    <li>Keep good records of rent, arrears and property condition. Possession now depends on evidence.</li>
+    <li>Get an up-to-date EPC and a plan for any work needed before 2030.</li>
+    <li>Have your landlord and property details ready for the database.</li>
+  </ol>
+  <p>Our <a href="/landlords/property-management">fully managed landlords</a> have all of this tracked and handled for them.</p>
+</Guide>
