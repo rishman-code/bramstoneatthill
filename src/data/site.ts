@@ -25,6 +25,7 @@ export const site = {
   ],
   // Confirmed by RAS on 29 Nov 2026. Both fees include VAT.
   managementFee: '12%',
+  letAndCollectFee: '12%', // let only is combined with rent collection (RAS, 29 Nov 2026)
   shortLetFee: '24%',
   placeholdersPending: true,
 };
