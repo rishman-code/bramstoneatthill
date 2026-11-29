@@ -158,14 +158,9 @@ h1 em, h2 em, blockquote em { color: var(--brass); font-style: italic; }
 
 /* Search panel */
 .search { background: var(--white); border: 1px solid var(--line); padding: 17px; }
-.search__tabs { display: flex; gap: 6px; margin-bottom: 14px; }
-.search__tab {
-  padding: 8px 14px; font: 500 14px var(--sans); border: 0; background: none;
-  color: var(--railing); cursor: pointer; border-radius: var(--radius);
-}
-.search__tab[aria-selected='true'] { background: var(--green); color: var(--white); }
+.search__label { margin: 0 0 12px; font-weight: 500; color: var(--green); }
 .search__row { display: grid; grid-template-columns: 1fr; gap: 10px; }
-@media (min-width: 620px) { .search__row { grid-template-columns: 1fr 120px auto; } }
+@media (min-width: 620px) { .search__row { grid-template-columns: 1fr auto; } }
 
 /* Forms */
 .field { display: flex; flex-direction: column; gap: 6px; }

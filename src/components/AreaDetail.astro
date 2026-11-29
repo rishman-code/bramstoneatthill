@@ -33,11 +33,8 @@ const crumbs = [{ href: '/areas', label: 'Areas' }, { href: p.region.href, label
   </section>
   <section class="section section--white">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">In {p.name}</span><h2>Homes to rent and recent lets</h2></div>
-      <div class="grid-2">
-        <Placeholder label="Listings to connect">current {p.name} listings from the property feed.</Placeholder>
-        <Placeholder label="Evidence to add">recent lets and a review from a {p.name} landlord.</Placeholder>
-      </div>
+      <div class="section-head"><span class="eyebrow">In {p.name}</span><h2>Recent lets and landlord reviews</h2></div>
+      <Placeholder label="Evidence to add">recent lets and a review from a {p.name} landlord.</Placeholder>
     </div>
   </section>
   <CtaBand title={`Thinking of letting in ${p.name}?`} />

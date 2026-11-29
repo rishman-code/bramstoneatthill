@@ -132,28 +132,3 @@ export const regions: Region[] = [
     ],
   },
 ];
-
-// Example listings shown until a property feed is connected. TODO: replace.
-export const sampleListings = [
-  {
-    area: 'Belsize Park, NW3',
-    title: 'Two-bedroom flat in a period conversion',
-    specs: '2 bed · 1 bath · 780 sq ft · Furnished',
-    price: '£2,950 pcm',
-    variant: 'a',
-  },
-  {
-    area: 'Kensington, W8',
-    title: 'Garden-square apartment with balcony',
-    specs: '3 bed · 2 bath · 1,120 sq ft · Unfurnished',
-    price: '£5,400 pcm',
-    variant: 'b',
-  },
-  {
-    area: 'Highbury, N5',
-    title: 'Victorian terraced house with garden',
-    specs: '4 bed · 2 bath · 1,480 sq ft · Part furnished',
-    price: '£4,150 pcm',
-    variant: 'c',
-  },
-] as const;
