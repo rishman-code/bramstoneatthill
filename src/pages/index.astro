@@ -4,7 +4,6 @@ import Facade from '../components/Facade.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
 import AreaColumns from '../components/AreaColumns.astro';
-import Listings from '../components/Listings.astro';
 import Promises from '../components/Promises.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { agentSchema } from '../data/schema';
@@ -74,19 +73,6 @@ import { agentSchema } from '../data/schema';
         <p><a class="link-arrow" href="/areas">All areas we cover →</a></p>
       </div>
       <AreaColumns />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <span class="eyebrow">Available now</span>
-          <h2>Homes to rent</h2>
-        </div>
-        <p style="text-align:right"><a class="link-arrow" href="/to-rent">View all homes →</a></p>
-      </div>
-      <Listings />
     </div>
   </section>
 
