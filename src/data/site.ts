@@ -7,9 +7,9 @@ export const isLive = import.meta.env.PUBLIC_SITE_ENV === 'production';
 export const site = {
   name: 'Bramstone Atthill',
   url: 'https://www.bramstoneatthill.co.uk', // TODO: confirm domain
-  phone: '07939 578707',
+  phone: '+44 7939 578707',
   phoneHref: 'tel:+447939578707',
-  emergencyPhone: isLive ? '07939 578707' : '020 0000 0001', // TODO: 24/7 repairs line
+  emergencyPhone: isLive ? '+44 7939 578707' : '020 0000 0001', // TODO: 24/7 repairs line
   email: 'hello@bramstoneatthill.co.uk', // TODO: confirm mailbox
   address: {
     line1: 'Lyndhurst House, Lyndhurst Avenue',

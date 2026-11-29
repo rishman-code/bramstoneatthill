@@ -7,8 +7,17 @@ const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined;
 function setStatus(form: HTMLFormElement, text: string, kind: 'info' | 'error' = 'info') {
   const el = form.querySelector<HTMLElement>('.form-status');
   if (!el) return;
-  el.textContent = text;
+  el.textContent = '';
   el.dataset.kind = kind;
+  // Turn the office phone number into a tap-to-call link.
+  const phone = form.dataset.phone;
+  const href = form.dataset.phoneHref;
+  const i = phone && href ? text.indexOf(phone) : -1;
+  if (i < 0 || !phone || !href) { el.textContent = text; return; }
+  const a = document.createElement('a');
+  a.href = href;
+  a.textContent = phone;
+  el.append(text.slice(0, i), a, text.slice(i + phone.length));
 }
 
 function readFields(form: HTMLFormElement) {

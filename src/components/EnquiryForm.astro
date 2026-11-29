@@ -18,7 +18,7 @@ const types = [
 ---
 <div class="form-card">
   {heading && <h3 style="margin-bottom:18px">{heading}</h3>}
-  <form class="form" data-table="bramstone_enquiries" data-phone={site.phone} data-email={site.email} novalidate={false}>
+  <form class="form" data-table="bramstone_enquiries" data-phone={site.phone} data-phone-href={site.phoneHref} data-email={site.email} novalidate={false}>
     <div class="form__grid form__grid--2">
       <div class="field"><label for="e-name">Your name</label><input id="e-name" name="name" required maxlength="120" autocomplete="name" /></div>
       <div class="field"><label for="e-email">Email</label><input id="e-email" name="email" type="email" required maxlength="200" autocomplete="email" /></div>
@@ -54,7 +54,7 @@ const types = [
   </form>
   <div class="form-done" hidden tabindex="-1">
     <h3>Thank you, your message has reached us.</h3>
-    <p class="muted">A member of the team will reply within one working day. If it is urgent, call {site.phone}.</p>
+    <p class="muted">A member of the team will reply within one working day. If it is urgent, call <a href={site.phoneHref}>{site.phone}</a>.</p>
   </div>
 </div>
 <script>import '../scripts/forms';</script>

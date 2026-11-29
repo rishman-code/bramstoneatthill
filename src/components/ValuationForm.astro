@@ -2,7 +2,7 @@
 import { site } from '../data/site';
 ---
 <div class="form-card" id="valuation-form">
-  <form class="form" data-table="bramstone_valuation_requests" data-phone={site.phone} data-email={site.email}>
+  <form class="form" data-table="bramstone_valuation_requests" data-phone={site.phone} data-phone-href={site.phoneHref} data-email={site.email}>
     <div class="form__grid form__grid--2">
       <div class="field"><label for="v-postcode">Property postcode</label><input id="v-postcode" name="postcode" required maxlength="10" autocomplete="postal-code" /></div>
       <div class="field">
@@ -64,7 +64,7 @@ import { site } from '../data/site';
   </form>
   <div class="form-done" hidden tabindex="-1">
     <h3>Thank you. Your valuation request is with us.</h3>
-    <p class="muted">A local manager will call you within one working day to arrange a time. If you would rather speak now, call {site.phone}.</p>
+    <p class="muted">A local manager will call you within one working day to arrange a time. If you would rather speak now, call <a href={site.phoneHref}>{site.phone}</a>.</p>
   </div>
 </div>
 <script>import '../scripts/forms';</script>
