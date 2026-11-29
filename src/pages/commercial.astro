@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Placeholder from '../components/Placeholder.astro';
+import { isLive } from '../data/site';
 import { serviceSchema, breadcrumbSchema } from '../data/schema';
 
 const crumbs = [{ href: '/commercial', label: 'Commercial' }];
@@ -43,10 +44,10 @@ const description = 'Commercial letting and management for London shops, offices
           <li>Quarterly reporting to owners</li>
         </ul>
       </div>
-      <aside class="aside">
+      {!isLive && <aside class="aside">
         <h3>Recent commercial work</h3>
         <Placeholder label="Case studies to add">two or three named commercial lets or management instructions, with property type, area and outcome.</Placeholder>
-      </aside>
+      </aside>}
     </div>
   </section>
 

@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Promises from '../components/Promises.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Placeholder from '../components/Placeholder.astro';
-import { site } from '../data/site';
+import { site, isLive } from '../data/site';
 import { agentSchema, breadcrumbSchema } from '../data/schema';
 const crumbs = [{ href: '/about', label: 'About' }];
 ---
@@ -13,9 +13,9 @@ const crumbs = [{ href: '/about', label: 'About' }];
   <section class="section">
     <div class="wrap split">
       <div class="prose">
-        <h2 style="margin-top:0">Our story</h2>
+        {!isLive && <h2 style="margin-top:0">Our story</h2>}
         <Placeholder>the founding story: when Bramstone Atthill started, who founded it, and how many homes and buildings it manages today.</Placeholder>
-        <h2>How we work</h2>
+        <h2 style={isLive ? 'margin-top:0' : undefined}>How we work</h2>
         <p>Every landlord and every building has one named manager. That person knows the property, the tenants and the history of every repair, and they stay with you rather than passing you around a call centre.</p>
         <p>We keep our patch deliberately focused on North, North West and Central London, so our managers can reach every property quickly and know the local rules, councils and contractors.</p>
       </div>
@@ -26,17 +26,19 @@ const crumbs = [{ href: '/about', label: 'About' }];
       </aside>}
     </div>
   </section>
-  <section class="section section--white">
+  {!isLive && <section class="section section--white">
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">The team</span><h2>The people who will look after you.</h2></div>
       <Placeholder label="Team to add">real names, roles and photographs of the directors, property managers and block managers.</Placeholder>
     </div>
-  </section>
+  </section>}
   <section class="section">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">Reviews</span><h2>What landlords and tenants say.</h2></div>
+      {isLive
+        ? <div class="section-head"><span class="eyebrow">Our promise</span><h2>What you can expect from us.</h2></div>
+        : <div class="section-head"><span class="eyebrow">Reviews</span><h2>What landlords and tenants say.</h2></div>}
       <Placeholder label="Reviews to add">a Google reviews widget and two or three named testimonials, with review schema.</Placeholder>
-      <div style="margin-top:48px"><Promises /></div>
+      <div style={isLive ? undefined : "margin-top:48px"}><Promises /></div>
     </div>
   </section>
   <CtaBand />

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ValuationForm from '../components/ValuationForm.astro';
 import Placeholder from '../components/Placeholder.astro';
-import { site } from '../data/site';
+import { site, isLive } from '../data/site';
 import { breadcrumbSchema } from '../data/schema';
 const crumbs = [{ href: '/valuation', label: 'Rental valuation' }];
 ---
@@ -22,7 +22,7 @@ const crumbs = [{ href: '/valuation', label: 'Rental valuation' }];
         </ol>
         <h2 style="font-size:26px;margin:40px 0 16px">What the valuation is based on</h2>
         <p class="muted">Rents we have achieved on similar homes in the same streets, current competition on the portals, the property's condition and furnishing, and the time of year.</p>
-        <h2 style="font-size:26px;margin:40px 0 16px">Recent lets</h2>
+        {!isLive && <h2 style="font-size:26px;margin:40px 0 16px">Recent lets</h2>}
         <Placeholder label="Evidence to add">two or three recent lets near the main areas, for example "2-bed flat, Belsize Park NW3, let in 9 days at £X pcm".</Placeholder>
       </div>
       <div class="sticky"><ValuationForm /></div>
