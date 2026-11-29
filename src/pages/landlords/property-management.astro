@@ -11,7 +11,7 @@ import { site } from '../../data/site';
 const crumbs = [{ href: '/landlords', label: 'Landlords' }, { href: '/landlords/property-management', label: 'Property management' }];
 const faqs = [
   { q: 'What does fully managed mean?', a: `It means we look after the property and the tenancy from start to finish. We find and reference the tenant, protect the deposit, collect the rent, arrange repairs, carry out inspections, keep every safety certificate in date and handle the check-out. You get one named manager and a monthly statement.` },
-  { q: 'How much does property management cost in London?', a: `Our fully managed service is ${site.managementFee} of the monthly rent. Every fee, including VAT, is listed on our <a href="/landlords/fees">fees page</a>.` },
+  { q: 'How much does property management cost in London?', a: `Our fully managed service is ${site.managementFee} of the monthly rent, including VAT. Every fee, including VAT, is listed on our <a href="/landlords/fees">fees page</a>.` },
   { q: 'Who do my tenants call when something breaks?', a: `They call their property manager during office hours, and our 24/7 line out of hours. We triage every report, send a vetted local contractor and keep you informed. We agree a spending limit with you, and we ask before going above it unless it is an emergency.` },
   { q: 'How often do you inspect the property?', a: `We inspect at least twice a year, and more often for HMOs or where a tenancy needs closer attention. You receive a written report with photographs after each visit.` },
   { q: 'Can you take over a property that is already let?', a: `Yes. We take over existing tenancies regularly. We check the paperwork, deposit registration and certificates, introduce ourselves to the tenant and put right anything that is missing.` },
@@ -55,9 +55,8 @@ const description = 'Fully managed lettings for London landlords: rent collectio
       </div>
       <aside class="aside sticky">
         <span class="eyebrow">Our fee</span>
-        <h3>{site.managementFee} of monthly rent</h3>
+        <h3>{site.managementFee} of monthly rent, including VAT</h3>
         <p>Fully managed, with one named property manager. See the <a href="/landlords/fees">full fee schedule</a> for every cost, including VAT.</p>
-        <Placeholder>whether the {site.managementFee} is plus VAT or includes VAT.</Placeholder>
         <div class="btn-row" style="margin-top:20px">
           <a class="btn btn--primary" href="/valuation">Book a rental valuation</a>
         </div>
@@ -125,7 +124,7 @@ const description = 'Fully managed lettings for London landlords: rent collectio
             <tr><td>Repairs, contractors and 24/7 line</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
             <tr><td>Inspections and compliance tracking</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
             <tr><td>Check-out and deposit return</td><td class="n">No</td><td class="n">No</td><td class="y">Yes</td></tr>
-            <tr><td>Fee</td><td>To confirm</td><td>To confirm</td><td><strong>{site.managementFee} of monthly rent</strong></td></tr>
+            <tr><td>Fee</td><td>To confirm</td><td>To confirm</td><td><strong>{site.managementFee} of monthly rent, inc. VAT</strong></td></tr>
           </tbody>
         </table>
       </div>

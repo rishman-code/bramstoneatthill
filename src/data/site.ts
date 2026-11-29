@@ -23,9 +23,8 @@ export const site = {
     'The Property Ombudsman',
     'Deposits protected with TDS or DPS',
   ],
-  // Confirmed by RAS on 29 Nov 2026. TODO: confirm whether this is + VAT or inc. VAT.
+  // Confirmed by RAS on 29 Nov 2026. Both fees include VAT.
   managementFee: '12%',
-  // Confirmed by RAS on 29 Nov 2026: short-let management fee. TODO: VAT basis.
   shortLetFee: '24%',
   placeholdersPending: true,
 };
