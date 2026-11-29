@@ -124,7 +124,7 @@ const description = 'Fully managed lettings for London landlords: rent collectio
             <tr><td>Repairs, contractors and 24/7 line</td><td class="n">No</td><td class="y">Yes</td></tr>
             <tr><td>Inspections and compliance tracking</td><td class="n">No</td><td class="y">Yes</td></tr>
             <tr><td>Check-out and deposit return</td><td class="n">No</td><td class="y">Yes</td></tr>
-            <tr><td>Fee</td><td><strong>{site.letAndCollectFee} of monthly rent, inc. VAT</strong></td><td><strong>{site.managementFee} of monthly rent, inc. VAT</strong></td></tr>
+            <tr><td>Fee</td><td><strong set:text={`${site.letAndCollectFee} of monthly rent, inc. VAT`} /></td><td><strong set:text={`${site.managementFee} of monthly rent, inc. VAT`} /></td></tr>
           </tbody>
         </table>
       </div>
