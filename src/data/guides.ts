@@ -14,7 +14,7 @@ export const guides: GuideMeta[] = [
   {
     slug: 'renters-rights-act-key-dates',
     title: "Renters' Rights Act timeline: key dates for landlords",
-    seoTitle: "Renters' Rights Act Timeline: Key Dates for Landlords 2026–2035",
+    seoTitle: "Renters' Rights Act Key Dates for Landlords (2026–2035)",
     description: 'Every date London landlords need in their diary, from the end of section 21 in May 2026 to the landlord database, the ombudsman and the Decent Homes Standard.',
     topic: 'Renters’ Rights Act',
     updated: 'November 2026',
@@ -30,7 +30,7 @@ export const guides: GuideMeta[] = [
   {
     slug: 'section-8-possession-grounds',
     title: 'Getting your property back after section 21: the section 8 grounds',
-    seoTitle: 'Section 8 Grounds for Possession After Section 21 | Landlord Guide',
+    seoTitle: 'Section 8 Possession Grounds After Section 21',
     description: 'Section 21 has gone. How landlords now regain possession: selling, moving in, rent arrears and anti-social behaviour, with notice periods and the rules that apply.',
     topic: 'Renters’ Rights Act',
     updated: 'November 2026',
@@ -38,7 +38,7 @@ export const guides: GuideMeta[] = [
   {
     slug: 'rent-increases-section-13',
     title: "Rent increases under the Renters' Rights Act",
-    seoTitle: 'How to Increase Rent Under the Renters’ Rights Act (Section 13)',
+    seoTitle: 'How to Increase Rent: Section 13 Notice Guide',
     description: 'How and when you can raise the rent now: one increase a year, the section 13 notice, two months’ notice and what happens if a tenant challenges it at tribunal.',
     topic: 'Renters’ Rights Act',
     updated: 'November 2026',
@@ -46,7 +46,7 @@ export const guides: GuideMeta[] = [
   {
     slug: 'landlord-database-and-ombudsman',
     title: 'The private landlord database and ombudsman: what to expect',
-    seoTitle: 'Private Rented Sector Database and Landlord Ombudsman Explained',
+    seoTitle: 'Landlord Database and Ombudsman Explained',
     description: 'Every landlord in England will have to register on a new database and join an ombudsman. What we know about timings, fees and what you will need to provide.',
     topic: 'Renters’ Rights Act',
     updated: 'November 2026',

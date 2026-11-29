@@ -7,12 +7,14 @@ import ServiceGrid from '../components/ServiceGrid.astro';
 import AreaColumns from '../components/AreaColumns.astro';
 import Promises from '../components/Promises.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { agentSchema } from '../data/schema';
+import Faq from '../components/Faq.astro';
+import { agentSchema, faqSchema } from '../data/schema';
+import { homeFaqs } from '../data/homeFaqs';
 ---
 <Base
   title="Letting Agents in London | Bramstone Atthill"
   description="Bramstone Atthill lets and manages homes across London for landlords who want good tenants, steady rent and full compliance. Book a free rental valuation."
-  schema={agentSchema()}
+  schema={[agentSchema(), faqSchema(homeFaqs)]}
 >
   <section class="hero">
     <div class="wrap hero__grid">
@@ -78,6 +80,14 @@ import { agentSchema } from '../data/schema';
         <div class="stat"><b>4.9</b><span>Average Google review score</span></div>
         <div class="stat"><b>24/7</b><span>Emergency repairs line for tenants</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <span class="eyebrow">Questions</span>
+      <h2 style="margin-bottom:28px">London property management, answered.</h2>
+      <Faq items={homeFaqs} />
     </div>
   </section>
 

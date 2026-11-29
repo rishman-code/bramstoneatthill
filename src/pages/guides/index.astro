@@ -13,7 +13,7 @@ const list = {
   itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: new URL(`/guides/${g.slug}`, site.url).href })),
 };
 ---
-<Base title="Landlord Guides: Renters' Rights Act, EPC and Compliance | Bramstone Atthill" description="Plain-English guides for London landlords: the Renters' Rights Act, key dates, section 8, rent increases, the landlord database, EPC C by 2030, Decent Homes and Making Tax Digital." schema={[breadcrumbSchema(crumbs), list]}>
+<Base title="Landlord Guides for London | Bramstone Atthill" description="Plain-English guides for London landlords: the Renters' Rights Act, key dates, section 8, rent increases, the landlord database, EPC C by 2030, Decent Homes and Making Tax Digital." schema={[breadcrumbSchema(crumbs), list]}>
   <PageHero crumbs={crumbs} eyebrow="Landlord guides" title="Guides for London landlords" lead="The rules for letting a home in England are changing more than they have in a generation. These guides explain what has changed, what is coming and the dates to put in your diary." cta={false} />
   {topics.map((t) => (
     <section class="section">

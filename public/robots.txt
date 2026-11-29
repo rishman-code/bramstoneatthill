@@ -1,3 +1,20 @@
+# Bramstone Atthill: London lettings and property management.
+# Search engines and AI assistants are welcome to read and cite this site.
 User-agent: *
 Allow: /
+
+# AI search and assistant crawlers (named so the intent is explicit)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+
+# A plain-text guide to the site for AI assistants: https://www.bramstoneatthill.co.uk/llms.txt
 Sitemap: https://www.bramstoneatthill.co.uk/sitemap-index.xml

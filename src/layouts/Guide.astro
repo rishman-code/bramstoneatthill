@@ -23,8 +23,8 @@ const article = {
   headline: g.title,
   description: g.description,
   dateModified: '2026-11-29',
-  author: { '@type': 'Organization', name: site.name, url: site.url },
-  publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  author: { '@type': 'RealEstateAgent', '@id': `${site.url}/#organization`, name: site.name, url: site.url },
+  publisher: { '@type': 'RealEstateAgent', '@id': `${site.url}/#organization`, name: site.name, url: site.url },
   mainEntityOfPage: new URL(`/guides/${slug}`, site.url).href,
 };
 const schema = [breadcrumbSchema(crumbs), article, ...(faqs.length ? [faqSchema(faqs)] : [])];
