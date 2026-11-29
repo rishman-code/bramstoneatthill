@@ -1,4 +1,5 @@
 ---
+import { isLive } from '../data/site';
 import Base from '../layouts/Base.astro';
 import Facade from '../components/Facade.astro';
 import TrustStrip from '../components/TrustStrip.astro';
@@ -64,7 +65,7 @@ import { agentSchema } from '../data/schema';
       <div>
         <span class="eyebrow">Why landlords stay with us</span>
         <blockquote>“Your tenants have one person to call, <em>and that person answers.</em>”</blockquote>
-        <p class="small muted" style="margin-top:20px">Placeholder testimonial, to replace with a real landlord quote.</p>
+        {!isLive && <p class="small muted" style="margin-top:20px">Placeholder testimonial, to replace with a real landlord quote.</p>}
       </div>
       <Promises />
     </div>

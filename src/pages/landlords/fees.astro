@@ -3,10 +3,10 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Placeholder from '../../components/Placeholder.astro';
-import { site } from '../../data/site';
+import { site, isLive } from '../../data/site';
 import { breadcrumbSchema } from '../../data/schema';
 const crumbs = [{ href: '/landlords', label: 'Landlords' }, { href: '/landlords/fees', label: 'Fees' }];
-const tbc = 'To confirm';
+const tbc = isLive ? 'Quoted on request' : 'To confirm';
 ---
 <Base title="Letting Agent Fees London | Bramstone Atthill" description="Bramstone Atthill's fees for London landlords: let and rent collection and fully managed, plus HMO, short-let, block and commercial services." schema={breadcrumbSchema(crumbs)}>
   <PageHero crumbs={crumbs} eyebrow="For landlords" title="Our fees" lead="Every fee we charge landlords, set out in full. Letting agents must publish their fees, and we would rather you saw them before we meet." cta={false} />
@@ -52,8 +52,8 @@ const tbc = 'To confirm';
       </div>
       <h2 style="margin:48px 0 16px">Tenant fees</h2>
       <p class="prose">Under the Tenant Fees Act 2019, tenants pay no fees to us beyond rent, a refundable holding deposit (capped at one week's rent), a refundable tenancy deposit (capped at five weeks' rent where annual rent is under £50,000), and the limited permitted payments the law allows. See our <a href="/tenants">tenants page</a>.</p>
-      <h2 style="margin:48px 0 16px">Client money and redress</h2>
-      <p class="prose">Client money protection: <span class="ph">scheme to confirm</span>. Redress scheme: <span class="ph">The Property Ombudsman or the Property Redress Scheme, to confirm</span>. Certificates will be linked here.</p>
+      {!isLive && <h2 style="margin:48px 0 16px">Client money and redress</h2>}
+      {!isLive && <p class="prose">Client money protection: <span class="ph">scheme to confirm</span>. Redress scheme: <span class="ph">The Property Ombudsman or the Property Redress Scheme, to confirm</span>. Certificates will be linked here.</p>}
     </div>
   </section>
   <CtaBand />

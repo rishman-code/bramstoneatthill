@@ -1,12 +1,15 @@
 // Central place for business facts. Anything marked TODO is a placeholder
 // that the agency still needs to confirm before launch.
 
+// On the live site, anything not yet confirmed by the agency is hidden.
+export const isLive = import.meta.env.PUBLIC_SITE_ENV === 'production';
+
 export const site = {
   name: 'Bramstone Atthill',
   url: 'https://www.bramstoneatthill.co.uk', // TODO: confirm domain
   phone: '07939 578707',
   phoneHref: 'tel:+447939578707',
-  emergencyPhone: '020 0000 0001', // TODO: 24/7 repairs line
+  emergencyPhone: isLive ? '07939 578707' : '020 0000 0001', // TODO: 24/7 repairs line
   email: 'hello@bramstoneatthill.co.uk', // TODO: confirm mailbox
   address: {
     line1: 'Lyndhurst House, Lyndhurst Avenue',
@@ -17,7 +20,7 @@ export const site = {
   hoursSchema: ['Mo-Fr 09:00-18:00', 'Sa 10:00-16:00'], // TODO
   companyNumber: '12287710',
   // TODO: confirm each membership and the deposit scheme actually used.
-  memberships: [
+  memberships: isLive ? [] : [
     'ARLA Propertymark member',
     'Client Money Protection',
     'The Property Ombudsman',

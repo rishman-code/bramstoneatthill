@@ -19,11 +19,11 @@ const crumbs = [{ href: '/about', label: 'About' }];
         <p>Every landlord and every building has one named manager. That person knows the property, the tenants and the history of every repair, and they stay with you rather than passing you around a call centre.</p>
         <p>We keep our patch deliberately focused on North, North West and Central London, so our managers can reach every property quickly and know the local rules, councils and contractors.</p>
       </div>
-      <aside class="aside">
+      {site.memberships.length > 0 && <aside class="aside">
         <h3>Memberships and protection</h3>
         <ul class="ticks" style="margin:14px 0 16px">{site.memberships.map((m) => <li>{m}</li>)}</ul>
         <Placeholder>membership numbers and certificate links.</Placeholder>
-      </aside>
+      </aside>}
     </div>
   </section>
   <section class="section section--white">
