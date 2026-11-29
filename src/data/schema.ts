@@ -6,7 +6,6 @@ export const agentSchema = (extra: Record<string, unknown> = {}) => ({
   name: site.name,
   url: site.url,
   telephone: site.phone,
-  email: site.email,
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.line1,

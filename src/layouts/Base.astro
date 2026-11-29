@@ -40,7 +40,7 @@ const isPreview = import.meta.env.PUBLIC_SITE_ENV !== 'production';
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {isPreview && <div class="preview-banner">Preview site. Memberships, email and some fees are placeholders.</div>}
+    {isPreview && <div class="preview-banner">Preview site. Memberships and some fees are placeholders.</div>}
     <Header />
     <main id="main"><slot /></main>
     <Footer />

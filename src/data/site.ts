@@ -10,7 +10,6 @@ export const site = {
   phone: '+44 7939 578707',
   phoneHref: 'tel:+447939578707',
   emergencyPhone: isLive ? '+44 7939 578707' : '020 0000 0001', // TODO: 24/7 repairs line
-  email: 'hello@bramstoneatthill.co.uk', // TODO: confirm mailbox
   address: {
     line1: 'Lyndhurst House, Lyndhurst Avenue',
     locality: 'London',

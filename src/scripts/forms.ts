@@ -47,7 +47,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-table]'
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     if (honeypot?.value) { form.dispatchEvent(new CustomEvent('form:done')); return; }
     if (!url || !key) {
-      setStatus(form, `The form is not connected yet. Please call us on ${form.dataset.phone} or email ${form.dataset.email}.`, 'error');
+      setStatus(form, `The form is not connected yet. Please call us on ${form.dataset.phone}.`, 'error');
       return;
     }
     button && (button.disabled = true);
