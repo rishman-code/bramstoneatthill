@@ -30,14 +30,14 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href={site.phoneHref}>{site.phone}</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li>{site.address.line1}</li>
+          <li>{site.address.line1}, {site.address.locality} {site.address.postcode}</li>
           <li>{site.hours}</li>
         </ul>
       </div>
     </div>
     <div class="footer__base">
       <span>© {year} Bramstone Atthill. Registered in England and Wales. Company number {site.companyNumber}. <a href="/privacy">Privacy</a></span>
-      {site.placeholdersPending && <span class="footer__note">* Memberships, phone, email, address and fees are placeholders to confirm</span>}
+      {site.placeholdersPending && <span class="footer__note">* Memberships, email, hours and fees are placeholders to confirm</span>}
     </div>
   </div>
 </footer>

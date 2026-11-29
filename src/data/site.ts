@@ -4,14 +4,14 @@
 export const site = {
   name: 'Bramstone Atthill',
   url: 'https://www.bramstoneatthill.co.uk', // TODO: confirm domain
-  phone: '020 0000 0000', // TODO: real phone number
-  phoneHref: 'tel:+442000000000', // TODO
+  phone: '07939 578707',
+  phoneHref: 'tel:+447939578707',
   emergencyPhone: '020 0000 0001', // TODO: 24/7 repairs line
   email: 'hello@bramstoneatthill.co.uk', // TODO: confirm mailbox
   address: {
-    line1: 'Office address to confirm', // TODO
+    line1: 'Lyndhurst House, Lyndhurst Avenue',
     locality: 'London',
-    postcode: 'TBC', // TODO
+    postcode: 'HA5 3XA',
   },
   hours: 'Mon–Fri 9am–6pm, Sat 10am–4pm', // TODO: confirm hours
   hoursSchema: ['Mo-Fr 09:00-18:00', 'Sa 10:00-16:00'], // TODO
