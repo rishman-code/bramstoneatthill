@@ -25,6 +25,8 @@ export const site = {
   ],
   // Confirmed by RAS on 29 Nov 2026. TODO: confirm whether this is + VAT or inc. VAT.
   managementFee: '12%',
+  // Confirmed by RAS on 29 Nov 2026: short-let management fee. TODO: VAT basis.
+  shortLetFee: '24%',
   placeholdersPending: true,
 };
 

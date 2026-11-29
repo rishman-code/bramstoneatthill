@@ -12,7 +12,7 @@ const tbc = 'To confirm';
   <PageHero crumbs={crumbs} eyebrow="For landlords" title="Our fees" lead="Every fee we charge landlords, set out in full. Letting agents must publish their fees, and we would rather you saw them before we meet." cta={false} />
   <section class="section">
     <div class="wrap">
-      <Placeholder>all fees except the {site.managementFee} fully managed fee, and whether that fee is plus VAT or includes VAT. The law requires fees to be shown including VAT.</Placeholder>
+      <Placeholder>the let only, rent collection and other fees, and whether the {site.managementFee} and {site.shortLetFee} fees are plus VAT or include VAT. The law requires fees to be shown including VAT.</Placeholder>
       <h2 style="margin:40px 0 20px">Residential service levels</h2>
       <div class="table-wrap">
         <table>
@@ -30,7 +30,7 @@ const tbc = 'To confirm';
           <thead><tr><th>Service</th><th>Fee</th></tr></thead>
           <tbody>
             <tr><td>HMO management</td><td>{tbc}</td></tr>
-            <tr><td>Short-let management</td><td>{tbc}</td></tr>
+            <tr><td>Short-let management</td><td><strong>{site.shortLetFee} of booking income</strong></td></tr>
             <tr><td>Block management</td><td>{tbc} (usually quoted per flat per year)</td></tr>
             <tr><td>Commercial management</td><td>{tbc}</td></tr>
           </tbody>
