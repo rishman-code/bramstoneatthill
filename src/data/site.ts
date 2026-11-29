@@ -15,7 +15,7 @@ export const site = {
   },
   hours: 'Mon–Fri 9am–6pm, Sat 10am–4pm', // TODO: confirm hours
   hoursSchema: ['Mo-Fr 09:00-18:00', 'Sa 10:00-16:00'], // TODO
-  companyNumber: 'TBC', // TODO: Companies House number
+  companyNumber: '12287710',
   // TODO: confirm each membership and the deposit scheme actually used.
   memberships: [
     'ARLA Propertymark member',
