@@ -11,13 +11,22 @@ Brand: Garden Square (see brand/brand-guide.md in the project files). Page plan:
 ## Where things live
 - `src/data/site.ts`: phone, email, address, hours, memberships, fee. Every TODO is a placeholder to confirm.
 - `src/pages/`: one file per page (services, areas, valuation, contact, guides).
-- `src/scripts/forms.ts`: sends enquiry and valuation forms to Supabase.
+- `src/scripts/forms.ts`: sends enquiry and valuation forms to the email endpoint and to Supabase.
+- `src/pages/api/notify.ts`: serverless function that emails each submission via Resend.
 - `supabase/migrations/`: the two form tables. Public visitors can insert only.
 
 ## Forms
-Submissions go to `bramstone_enquiries` and `bramstone_valuation_requests` in the
+Each submission is emailed to `FORM_NOTIFY_TO` (via Resend, from `/api/notify`) and also saved to `bramstone_enquiries` and `bramstone_valuation_requests` in the
 Supabase project "GreenLight" (temporary home while the free plan is full).
-Read them in the Supabase dashboard, Table editor.
+Read them in the Supabase dashboard, Table editor. The visitor sees success if either the
+email or the database save works.
+
+Email needs these Vercel environment variables (Production and Preview):
+- `RESEND_API_KEY`: from resend.com, API Keys.
+- `FORM_NOTIFY_TO`: the receiving inbox (comma-separate for several).
+- `FORM_NOTIFY_FROM` (optional): a sender on a domain verified in Resend, e.g.
+  `Bramstone Atthill website <forms@bramstoneatthill.co.uk>`. Without it, Resend's test sender
+  is used, which only delivers to the email the Resend account was created with.
 
 ## Going live
 Set `PUBLIC_SITE_ENV=production` in Vercel to remove the preview banner and the noindex tag,

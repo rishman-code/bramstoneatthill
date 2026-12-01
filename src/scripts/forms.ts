@@ -1,6 +1,8 @@
-// Sends enquiry and valuation forms straight to Supabase's REST API.
-// Row level security on the tables only allows anonymous inserts, so the
-// publishable key can live in the browser.
+// Sends enquiry and valuation forms two ways at once:
+//  1. /api/notify emails the submission to the office inbox (see src/pages/api/notify.ts).
+//  2. Supabase's REST API keeps a copy in the database as a backup. Row level
+//     security only allows anonymous inserts, so the publishable key can live in the browser.
+// The visitor sees success if either one works, so a lead is never lost to one outage.
 const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
 const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined;
 
@@ -46,24 +48,31 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-table]'
     const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     if (honeypot?.value) { form.dispatchEvent(new CustomEvent('form:done')); return; }
-    if (!url || !key) {
-      setStatus(form, `The form is not connected yet. Please call us on ${form.dataset.phone}.`, 'error');
-      return;
-    }
     button && (button.disabled = true);
     setStatus(form, 'Sending…');
+    const fields = readFields(form);
+    const ok = (res: Response) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); };
+    const email = fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ form: form.dataset.table, fields }),
+    }).then(ok);
+    const backup = url && key
+      ? fetch(`${url}/rest/v1/${form.dataset.table}`, {
+          method: 'POST',
+          headers: {
+            apikey: key,
+            Authorization: `Bearer ${key}`,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal',
+          },
+          body: JSON.stringify(fields),
+        }).then(ok)
+      : Promise.reject(new Error('Supabase not configured'));
     try {
-      const res = await fetch(`${url}/rest/v1/${form.dataset.table}`, {
-        method: 'POST',
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal',
-        },
-        body: JSON.stringify(readFields(form)),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const results = await Promise.allSettled([email, backup]);
+      results.forEach((r, i) => r.status === 'rejected' && console.warn(i ? 'Backup save failed' : 'Email failed', r.reason));
+      if (!results.some((r) => r.status === 'fulfilled')) throw new Error('Both email and backup failed');
       const done = form.parentElement?.querySelector<HTMLElement>('.form-done');
       form.hidden = true;
       if (done) { done.hidden = false; done.focus(); }
