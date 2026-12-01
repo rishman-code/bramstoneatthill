@@ -9,6 +9,8 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'directory' },
   output: 'static',
+  // Unsplash photos (src/data/photos.ts) are downloaded and resized at build time.
+  image: { domains: ['images.unsplash.com', ...(process.env.PHOTO_BASE ? [new URL(process.env.PHOTO_BASE).hostname] : [])] },
   adapter: vercel(),
   integrations: [sitemap({ lastmod: new Date(), filter: (page) => !page.includes('/api/') })],
 });

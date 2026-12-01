@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from './PageHero.astro';
+import type { PhotoKey } from '../data/photos';
 import CtaBand from './CtaBand.astro';
 import Placeholder from './Placeholder.astro';
 import { regions } from '../data/site';
 import { agentSchema, breadcrumbSchema } from '../data/schema';
-interface Props { slug: string; intro: string; detail: string[] }
-const { slug, intro, detail } = Astro.props;
+interface Props { slug: string; intro: string; detail: string[]; photo?: PhotoKey }
+const { slug, intro, detail, photo } = Astro.props;
 const region = regions.find((r) => r.slug === slug)!;
 const crumbs = [{ href: '/areas', label: 'Areas' }, { href: region.href, label: region.name }];
 ---
 <Base title={`Letting Agents in ${region.name} | Bramstone Atthill`} description={`Lettings and property management across ${region.name}: ${region.areas.slice(0, 4).map((a) => a.name).join(', ')} and more. Book a free rental valuation.`} schema={[agentSchema({ areaServed: region.name }), breadcrumbSchema(crumbs)]}>
-  <PageHero crumbs={crumbs} eyebrow="Areas we cover" title={`Letting agents in ${region.name}`} lead={intro} />
+  <PageHero crumbs={crumbs} eyebrow="Areas we cover" title={`Letting agents in ${region.name}`} lead={intro} photo={photo} />
   <section class="section">
     <div class="wrap split">
       <div class="prose">

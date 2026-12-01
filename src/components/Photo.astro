@@ -1,0 +1,33 @@
+---
+// A cropped, responsive photo. The remote original is fetched at build time
+// and served from this site in several WebP sizes.
+import { Image } from 'astro:assets';
+import { photos, photoSrc, type PhotoKey } from '../data/photos';
+interface Props {
+  name: PhotoKey;
+  width?: number;
+  height?: number;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  position?: string;
+}
+const { name, width = 960, height = 720, sizes = '(min-width: 980px) 480px, 100vw', eager = false, class: cls, position } = Astro.props;
+const p = photos[name];
+const widths = [480, 720, width, width * 1.5].filter((w, i, a) => w <= 1600 && a.indexOf(w) === i).map(Math.round);
+---
+<Image
+  src={photoSrc(p)}
+  alt={p.alt}
+  width={width}
+  height={height}
+  widths={widths}
+  sizes={sizes}
+  fit="cover"
+  position={position}
+  format="webp"
+  quality={72}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  class:list={['photo', cls]}
+/>
