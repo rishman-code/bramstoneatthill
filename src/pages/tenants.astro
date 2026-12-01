@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
+import Photo from '../components/Photo.astro';
 import { site } from '../data/site';
 import { faqSchema, breadcrumbSchema } from '../data/schema';
 const crumbs = [{ href: '/tenants', label: 'Tenants' }];
@@ -13,7 +14,7 @@ const faqs = [
 ];
 ---
 <Base title="Renting with Bramstone Atthill | London Tenants" description="How to rent a home with Bramstone Atthill: applying, referencing, holding deposits, repairs and your rights as a tenant in London." schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}>
-  <PageHero crumbs={crumbs} eyebrow="For tenants" title="Renting with Bramstone Atthill" lead="A well-kept home, a clear tenancy and a named manager who answers. Here is how renting with us works." cta={false}>
+  <PageHero crumbs={crumbs} eyebrow="For tenants" photo="tenantsSofa" title="Renting with Bramstone Atthill" lead="A well-kept home, a clear tenancy and a named manager who answers. Here is how renting with us works." cta={false}>
     <div class="btn-row"><a class="btn btn--primary" href="#repairs">Report a repair</a><a class="btn btn--outline" href="/contact?type=tenant">Contact your manager</a></div>
   </PageHero>
   <section class="section">
@@ -28,6 +29,7 @@ const faqs = [
         </ol>
       </div>
       <aside class="aside" id="repairs">
+        <figure class="aside-photo"><Photo name="engineer" width={760} height={507} position="top" sizes="(min-width: 980px) 360px, 100vw" /></figure>
         <h3>Report a repair</h3>
         <p>For emergencies such as a gas leak, flood, no heating or a security problem, call our 24/7 line on <a href={`tel:${site.emergencyPhone.replace(/\s/g, '')}`}>{site.emergencyPhone}</a>. If you smell gas, call the National Gas Emergency Service on 0800 111 999 first.</p>
         <p>For everything else, tell your property manager or use the form.</p>

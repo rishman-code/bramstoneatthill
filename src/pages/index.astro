@@ -1,7 +1,7 @@
 ---
 import { isLive } from '../data/site';
 import Base from '../layouts/Base.astro';
-import Facade from '../components/Facade.astro';
+import Photo from '../components/Photo.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
 import AreaColumns from '../components/AreaColumns.astro';
@@ -31,7 +31,9 @@ import { homeFaqs } from '../data/homeFaqs';
           </form>
         </div>
       </div>
-      <Facade kind="terrace" label="Illustration of a Georgian terrace with a brass front door" />
+      <figure class="hero__photo">
+        <Photo name="stuccoTerrace" eager width={1080} height={810} sizes="(min-width: 980px) 560px, 100vw" />
+      </figure>
     </div>
   </section>
 
@@ -59,6 +61,28 @@ import { homeFaqs } from '../data/homeFaqs';
         <p><a class="link-arrow" href="/areas">All areas we cover →</a></p>
       </div>
       <AreaColumns />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Looking after the people and the property</span>
+          <h2>Settled tenants, well-kept homes.</h2>
+        </div>
+        <p class="muted">Good management shows in two places: tenants who are happy to stay, and repairs that are dealt with before they become problems.</p>
+      </div>
+      <div class="photo-pair">
+        <figure>
+          <Photo name="tenantsSofa" width={900} height={600} sizes="(min-width: 760px) 50vw, 100vw" />
+          <figcaption><b>Tenants who stay</b>One named manager they can reach, and a home that is looked after, so good tenants renew rather than move on.</figcaption>
+        </figure>
+        <figure>
+          <Photo name="engineer" width={900} height={600} position="top" sizes="(min-width: 760px) 50vw, 100vw" />
+          <figcaption><b>Repairs handled properly</b>We triage every report, send a vetted local contractor and keep landlord and tenant informed until the job is done.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 

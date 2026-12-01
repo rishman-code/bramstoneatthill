@@ -1,26 +1,35 @@
 ---
+import Photo from './Photo.astro';
+import type { PhotoKey } from '../data/photos';
 interface Crumb { href: string; label: string }
-interface Props { eyebrow?: string; title: string; lead?: string; crumbs?: Crumb[]; cta?: boolean }
-const { eyebrow, title, lead, crumbs = [], cta = true } = Astro.props;
+interface Props { eyebrow?: string; title: string; lead?: string; crumbs?: Crumb[]; cta?: boolean; photo?: PhotoKey; photoPosition?: string }
+const { eyebrow, title, lead, crumbs = [], cta = true, photo, photoPosition } = Astro.props;
 ---
-<section class="page-hero">
-  <div class="wrap">
-    {crumbs.length > 0 && (
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        {crumbs.map((c) => (<><span aria-hidden="true">/</span><a href={c.href}>{c.label}</a></>))}
-      </nav>
-    )}
-    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-    <h1 set:html={title} />
-    {lead && <p class="lead">{lead}</p>}
-    <slot>
-      {cta && (
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/valuation">Book a rental valuation</a>
-          <a class="btn btn--outline" href="/contact">Talk to the team</a>
-        </div>
+<section class:list={['page-hero', { 'page-hero--photo': photo }]}>
+  <div class="wrap page-hero__grid">
+    <div>
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          {crumbs.map((c) => (<><span aria-hidden="true">/</span><a href={c.href}>{c.label}</a></>))}
+        </nav>
       )}
-    </slot>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1 set:html={title} />
+      {lead && <p class="lead">{lead}</p>}
+      <slot>
+        {cta && (
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/valuation">Book a rental valuation</a>
+            <a class="btn btn--outline" href="/contact">Talk to the team</a>
+          </div>
+        )}
+      </slot>
+    </div>
+    {photo && (
+      <figure class="page-hero__photo">
+        <Photo name={photo} eager width={960} height={760} position={photoPosition} sizes="(min-width: 980px) 460px, 100vw" />
+      </figure>
+    )}
   </div>
 </section>
