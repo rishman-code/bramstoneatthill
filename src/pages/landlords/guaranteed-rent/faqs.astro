@@ -3,7 +3,6 @@ import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import Faq from '../../../components/Faq.astro';
-import Placeholder from '../../../components/Placeholder.astro';
 import { guaranteedRentFaqs } from '../../../data/guaranteedRentFaqs';
 import { faqSchema, breadcrumbSchema } from '../../../data/schema';
 
@@ -33,7 +32,6 @@ const description = 'Answers for London landlords on guaranteed rent: how the re
       <nav aria-label="FAQ topics" class="small" style="margin-bottom:36px">
         {groups.map((g, i) => (<>{i > 0 && ' · '}<a href={`#${g.id}`}>{g.name}</a></>))}
       </nav>
-      <Placeholder>scheme terms in these answers (lease lengths, payment date, repairs split, damage, bills and handback) follow common market practice and need confirming.</Placeholder>
       {groups.map((g) => (
         <div id={g.id} style="margin-top:40px">
           <h2 style="margin-bottom:20px">{g.name}</h2>

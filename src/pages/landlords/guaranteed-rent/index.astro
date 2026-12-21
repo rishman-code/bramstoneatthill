@@ -4,7 +4,6 @@ import PageHero from '../../../components/PageHero.astro';
 import CtaBand from '../../../components/CtaBand.astro';
 import Faq from '../../../components/Faq.astro';
 import EnquiryForm from '../../../components/EnquiryForm.astro';
-import Placeholder from '../../../components/Placeholder.astro';
 import { site } from '../../../data/site';
 import { guaranteedRentFaqs } from '../../../data/guaranteedRentFaqs';
 import { faqSchema, serviceSchema, breadcrumbSchema } from '../../../data/schema';
@@ -27,7 +26,7 @@ const benefits = [
   { t: 'No arrears to chase', d: 'If a resident pays late, that is ours to deal with. Your payment is unaffected.' },
   { t: 'No tenants to manage', d: 'We find, reference and look after the residents. You deal with us, and only us.' },
   { t: 'Bills and council tax covered', d: 'Utilities and council tax move out of your name for the length of the lease.' },
-  { t: 'Looked after and inspected', d: 'Day-to-day repairs handled, regular inspections, and the property returned in good order.' },
+  { t: 'Leases of up to five years', d: 'Choose the term that suits your plans. Most maintenance is handled by us throughout.' },
 ];
 ---
 <Base title={title} description={description} schema={[serviceSchema('Guaranteed rent', description, '/landlords/guaranteed-rent'), faqSchema(faqs), breadcrumbSchema(crumbs)]}>
@@ -60,7 +59,8 @@ const benefits = [
           <li>Paid whether the property is occupied or empty</li>
           <li>No arrears, no tenant calls</li>
           <li>Bills and council tax out of your name</li>
-          <li>Property handed back in good order</li>
+          <li>Leases of up to five years</li>
+          <li>Handed back in good condition</li>
         </ul>
         <p class="small muted" style="margin-top:14px">Every fee for every service is on our <a href="/landlords/fees">fees page</a>.</p>
       </aside>
@@ -83,11 +83,11 @@ const benefits = [
         <h2 style="margin-top:0">From first visit to first payment.</h2>
         <ol class="steps">
           <li><div><h4>Visit and appraisal</h4><p>A local manager visits, looks at the condition, layout and paperwork, and checks the licensing rules for your street.</p></div></li>
-          <li><div><h4>Your written offer</h4><p>We send you a fixed monthly rent and a proposed term in writing. There is no obligation, and no pressure to decide on the day.</p></div></li>
+          <li><div><h4>Your written offer</h4><p>We send you a fixed monthly rent and a proposed term of up to five years in writing. There is no obligation, and no pressure to decide on the day.</p></div></li>
           <li><div><h4>Getting ready</h4><p>We agree any works needed before we take the property on, and make sure the gas safety record, EICR, EPC and any licence are in place.</p></div></li>
           <li><div><h4>Lease signed</h4><p>You sign a lease with Bramstone Atthill setting out the rent, the term, and who looks after what. Your rent starts from the date agreed in it.</p></div></li>
           <li><div><h4>We run the property</h4><p>We find and reference residents, handle repairs, pay the bills and council tax, and inspect regularly. You receive your rent and a monthly statement.</p></div></li>
-          <li><div><h4>End of term</h4><p>Renew with us, switch to one of our management services, or take the property back, returned empty, cleaned and checked against the opening inventory.</p></div></li>
+          <li><div><h4>End of term</h4><p>Renew with us, switch to one of our management services, or take the property back, returned in good condition, allowing for fair wear and tear.</p></div></li>
         </ol>
       </div>
       <aside class="aside">
@@ -96,13 +96,12 @@ const benefits = [
           <li>Finding and referencing residents</li>
           <li>Right to Rent checks</li>
           <li>Resident tenancies and deposits</li>
-          <li>Day-to-day repairs and maintenance</li>
+          <li>Most repairs and maintenance</li>
           <li>Out-of-hours line for residents</li>
           <li>Utilities and council tax</li>
           <li>Regular inspections</li>
           <li>Safety certificate renewals tracked</li>
         </ul>
-        <Placeholder>the scheme terms: lease lengths offered, the monthly payment date (in advance or arrears), which repairs stay with the landlord (structure, roof, boiler and so on), whether there is a rent-free period at the start, and the handback condition. The FAQ answers assume common market practice until these are confirmed.</Placeholder>
       </aside>
     </div>
   </section>
@@ -117,12 +116,12 @@ const benefits = [
         <table>
           <thead><tr><th>&nbsp;</th><th>Guaranteed rent</th><th>Fully managed</th></tr></thead>
           <tbody>
-            <tr><td>Who your agreement is with</td><td>Bramstone Atthill, on a fixed-term lease</td><td>Your tenant, with us as managing agent</td></tr>
+            <tr><td>Who your agreement is with</td><td>Bramstone Atthill, on a lease of up to five years</td><td>Your tenant, with us as managing agent</td></tr>
             <tr><td>Your monthly income</td><td>Fixed for the term</td><td>The market rent, less our fee</td></tr>
             <tr><td>Empty weeks between tenants</td><td class="y">Still paid</td><td class="n">No rent</td></tr>
             <tr><td>Tenant arrears</td><td class="y">Our risk</td><td class="n">Your risk, chased by us</td></tr>
             <tr><td>Bills and council tax during the term</td><td class="y">Covered by us or residents</td><td>Paid by the tenant; by you when empty</td></tr>
-            <tr><td>Repairs and inspections</td><td class="y">Handled by us</td><td class="y">Handled by us, at your cost</td></tr>
+            <tr><td>Repairs and inspections</td><td class="y">Mostly handled by us</td><td class="y">Handled by us, at your cost</td></tr>
             <tr><td>Best for</td><td>Certainty and hands-off ownership</td><td>The highest achievable rent</td></tr>
             <tr><td>Fees</td><td colspan="2"><a href="/landlords/fees">See our fees page</a></td></tr>
           </tbody>
@@ -135,19 +134,18 @@ const benefits = [
     <div class="wrap split">
       <div class="prose">
         <span class="eyebrow">Properties we take on</span>
-        <h2 style="margin-top:0">Most London homes qualify.</h2>
+        <h2 style="margin-top:0">Every type of property qualifies.</h2>
         <ul class="ticks ticks--2">
           <li>Studios and flats</li>
           <li>Maisonettes</li>
-          <li>Houses of most sizes</li>
+          <li>Houses of any size</li>
           <li>HMOs and shared houses</li>
           <li>Converted buildings</li>
-          <li>Small blocks of flats</li>
+          <li>Blocks of flats</li>
           <li>Empty or tired properties</li>
           <li>Whole portfolios</li>
         </ul>
         <p>We cover the whole of North London, North West London and Central London, including Kensington. See the <a href="/areas">areas we cover</a>.</p>
-        <Placeholder>confirm the property types and sizes accepted onto the scheme, and whether properties needing works are taken on.</Placeholder>
       </div>
       <aside class="aside">
         <h3>Why Bramstone Atthill</h3>

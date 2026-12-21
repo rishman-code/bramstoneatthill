@@ -1,8 +1,9 @@
 // Guaranteed rent FAQs. The first few also appear on /landlords/guaranteed-rent;
 // the full list is on /landlords/guaranteed-rent/faqs.
 // No fee or rent figures here: those belong on /landlords/fees only.
-// TODO: confirm every scheme term with the agency before launch (lease lengths,
-// payment date, repairs split, handback condition, property types).
+// Scheme terms confirmed by RS on 21 Dec 2026: leases up to 5 years, rent paid on the
+// same day each month, most maintenance handled by us, handback in good condition
+// allowing for fair wear and tear, all property types accepted.
 
 export type Faq = { q: string; a: string; group: string };
 
@@ -53,7 +54,7 @@ export const guaranteedRentFaqs: Faq[] = [
   {
     group: 'The lease',
     q: 'How long does the agreement last?',
-    a: 'We offer fixed terms of several years, agreed with you before anything is signed. A longer term gives you more certainty; a shorter one gives you more flexibility if your plans may change.',
+    a: 'Leases run for up to five years, and we agree the length with you before anything is signed. A longer term gives you more certainty; a shorter one gives you more flexibility if your plans may change.',
   },
   {
     group: 'The lease',
@@ -63,7 +64,7 @@ export const guaranteedRentFaqs: Faq[] = [
   {
     group: 'The lease',
     q: 'What happens at the end of the term?',
-    a: 'You can renew with us, move to one of our standard management services, or take the property back. If you take it back, we hand it over empty, cleaned and with an inventory compared against the one taken at the start, allowing for fair wear and tear.',
+    a: 'You can renew with us, move to one of our standard management services, or take the property back. If you take it back, we return it in good condition, allowing for fair wear and tear, and check it against the inventory taken at the start.',
   },
   {
     group: 'The lease',
@@ -74,12 +75,12 @@ export const guaranteedRentFaqs: Faq[] = [
   {
     group: 'Your property',
     q: 'What kinds of property do you take on?',
-    a: 'Flats, maisonettes and houses across North, North West and Central London, as well as HMOs, converted buildings, small blocks and portfolios. We also look at properties that are empty or need updating, where we can agree the works with you first.',
+    a: 'All property types. That includes studios, flats, maisonettes and houses of any size, HMOs, converted buildings, blocks and whole portfolios across North, North West and Central London. We also take on properties that are empty or need updating, agreeing any works with you first.',
   },
   {
     group: 'Your property',
     q: 'Who looks after repairs?',
-    a: 'We handle day-to-day maintenance, report repairs to the right contractor and inspect regularly. Responsibility for larger items, such as the structure, the roof and major systems, is set out clearly in the lease before you sign.',
+    a: 'We do, for most maintenance. We arrange repairs with our own contractors and inspect regularly. Anything that stays with you as the owner is set out clearly in the lease before you sign.',
   },
   {
     group: 'Your property',
