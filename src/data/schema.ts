@@ -23,7 +23,7 @@ export const agentSchema = (extra: Record<string, unknown> = {}) => ({
     ...regions.map((r) => ({ '@type': 'Place', name: `${r.name}, UK` })),
     ...regions.flatMap((r) => r.areas.map((a) => ({ '@type': 'Place', name: `${a.name}, London` }))),
   ],
-  knowsAbout: ['Residential lettings', 'Property management', 'Block management', 'HMO licensing', 'Short-let management', "Renters' Rights Act", 'Landlord compliance in England'],
+  knowsAbout: ['Residential lettings', 'Property management', 'Block management', 'HMO licensing', 'Short-let management', 'Guaranteed rent', "Renters' Rights Act", 'Landlord compliance in England'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Landlord services',

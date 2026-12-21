@@ -56,6 +56,13 @@ export const services: Service[] = [
     short: 'Rent collection, repairs, inspections and every safety certificate, tracked and handled for you.',
   },
   {
+    slug: 'guaranteed-rent',
+    href: '/landlords/guaranteed-rent',
+    title: 'Guaranteed rent',
+    nav: 'Guaranteed rent',
+    short: 'We lease your property and pay a fixed rent every month, occupied or empty, with no tenants to manage.',
+  },
+  {
     slug: 'block-management',
     href: '/block-management',
     title: 'Block management',

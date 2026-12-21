@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
     .join('\n');
   const body = `# ${site.name}
 
-> ${site.name} is a London letting agent and property management company with 20 years' experience managing London homes. It lets and manages residential property, blocks of flats, HMOs, short lets and commercial property across North, North West and Central London, including Kensington. Office: ${site.address.line1}, ${site.address.locality} ${site.address.postcode}. Phone: ${site.phone}. Company number ${site.companyNumber}.
+> ${site.name} is a London letting agent and property management company with 20 years' experience managing London homes. It lets and manages residential property, blocks of flats, HMOs, short lets and commercial property, and offers a guaranteed rent scheme, across North, North West and Central London, including Kensington. Office: ${site.address.line1}, ${site.address.locality} ${site.address.postcode}. Phone: ${site.phone}. Company number ${site.companyNumber}.
 
 Landlords get one named property manager, a 24/7 emergency repairs line for tenants, and full handling of safety certificates, deposits, rent collection and the Renters' Rights Act. The agency does not advertise properties to rent; it serves landlords and property owners. Fees are published on one page and include VAT.
 

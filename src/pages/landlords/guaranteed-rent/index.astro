@@ -1,0 +1,183 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import Faq from '../../../components/Faq.astro';
+import EnquiryForm from '../../../components/EnquiryForm.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import { site } from '../../../data/site';
+import { guaranteedRentFaqs } from '../../../data/guaranteedRentFaqs';
+import { faqSchema, serviceSchema, breadcrumbSchema } from '../../../data/schema';
+
+const crumbs = [{ href: '/landlords', label: 'Landlords' }, { href: '/landlords/guaranteed-rent', label: 'Guaranteed rent' }];
+const pick = [
+  'What is a guaranteed rent scheme?',
+  'How is it different from fully managed lettings?',
+  'What happens if the property is empty?',
+  'Who looks after repairs?',
+  'Do I need to tell my mortgage lender?',
+];
+const faqs = guaranteedRentFaqs.filter((f) => pick.includes(f.q));
+const title = 'Guaranteed Rent London | Fixed Monthly Rent for Landlords';
+const description = 'Guaranteed rent for London landlords: we lease your property for a fixed term and pay an agreed rent every month, occupied or empty, with no tenants to manage.';
+
+const benefits = [
+  { t: 'The same rent every month', d: 'An agreed figure, paid on the same date for the whole term, so you can plan around it.' },
+  { t: 'Paid when it is empty', d: 'Empty weeks between residents are our cost. Your rent does not stop.' },
+  { t: 'No arrears to chase', d: 'If a resident pays late, that is ours to deal with. Your payment is unaffected.' },
+  { t: 'No tenants to manage', d: 'We find, reference and look after the residents. You deal with us, and only us.' },
+  { t: 'Bills and council tax covered', d: 'Utilities and council tax move out of your name for the length of the lease.' },
+  { t: 'Looked after and inspected', d: 'Day-to-day repairs handled, regular inspections, and the property returned in good order.' },
+];
+---
+<Base title={title} description={description} schema={[serviceSchema('Guaranteed rent', description, '/landlords/guaranteed-rent'), faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="For landlords · Guaranteed rent"
+    photo="paintedDoors"
+    title="Guaranteed rent in London"
+    lead="We lease your property for a fixed term and pay you an agreed rent every month, whether it is occupied or not. No voids, no arrears and no tenants to manage, across North, North West and Central London."
+  >
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#enquire">Get a guaranteed rent offer</a>
+      <a class="btn btn--outline" href="#how-it-works">How it works</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <h2 style="margin-top:0">A fixed income, without the work of a tenancy</h2>
+        <p>Letting a London property can pay well, but the income is rarely as steady as it looks on paper. A few empty weeks between tenants, a tenant who falls behind, a boiler that fails in January: each one comes straight out of your return, and each one needs your time.</p>
+        <p>Guaranteed rent takes those risks away. Bramstone Atthill becomes your tenant on a fixed-term lease. We pay you the agreed rent each month, then let and look after the property ourselves. You have one agreement, one point of contact and one predictable payment.</p>
+        <p>The guaranteed figure is normally a little below what the property might reach on the open market, because we are taking on the voids, arrears and running costs. For many landlords, the certainty is worth more than the difference. If you would rather keep the full market rent and the risk that goes with it, our <a href="/landlords/property-management">fully managed service</a> may suit you better, and we will happily compare the two for your property.</p>
+      </div>
+      <aside class="aside sticky">
+        <span class="eyebrow">At a glance</span>
+        <h3>What guaranteed rent gives you</h3>
+        <ul class="ticks">
+          <li>Agreed rent, paid monthly for the full term</li>
+          <li>Paid whether the property is occupied or empty</li>
+          <li>No arrears, no tenant calls</li>
+          <li>Bills and council tax out of your name</li>
+          <li>Property handed back in good order</li>
+        </ul>
+        <p class="small muted" style="margin-top:14px">Every fee for every service is on our <a href="/landlords/fees">fees page</a>.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Benefits</span><h2>Why landlords choose guaranteed rent.</h2></div>
+      <div class="grid-3">
+        {benefits.map((b) => (<div class="card"><h3>{b.t}</h3><p>{b.d}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="eyebrow">How it works</span>
+        <h2 style="margin-top:0">From first visit to first payment.</h2>
+        <ol class="steps">
+          <li><div><h4>Visit and appraisal</h4><p>A local manager visits, looks at the condition, layout and paperwork, and checks the licensing rules for your street.</p></div></li>
+          <li><div><h4>Your written offer</h4><p>We send you a fixed monthly rent and a proposed term in writing. There is no obligation, and no pressure to decide on the day.</p></div></li>
+          <li><div><h4>Getting ready</h4><p>We agree any works needed before we take the property on, and make sure the gas safety record, EICR, EPC and any licence are in place.</p></div></li>
+          <li><div><h4>Lease signed</h4><p>You sign a lease with Bramstone Atthill setting out the rent, the term, and who looks after what. Your rent starts from the date agreed in it.</p></div></li>
+          <li><div><h4>We run the property</h4><p>We find and reference residents, handle repairs, pay the bills and council tax, and inspect regularly. You receive your rent and a monthly statement.</p></div></li>
+          <li><div><h4>End of term</h4><p>Renew with us, switch to one of our management services, or take the property back, returned empty, cleaned and checked against the opening inventory.</p></div></li>
+        </ol>
+      </div>
+      <aside class="aside">
+        <h3>What we take on</h3>
+        <ul class="ticks">
+          <li>Finding and referencing residents</li>
+          <li>Right to Rent checks</li>
+          <li>Resident tenancies and deposits</li>
+          <li>Day-to-day repairs and maintenance</li>
+          <li>Out-of-hours line for residents</li>
+          <li>Utilities and council tax</li>
+          <li>Regular inspections</li>
+          <li>Safety certificate renewals tracked</li>
+        </ul>
+        <Placeholder>the scheme terms: lease lengths offered, the monthly payment date (in advance or arrears), which repairs stay with the landlord (structure, roof, boiler and so on), whether there is a rent-free period at the start, and the handback condition. The FAQ answers assume common market practice until these are confirmed.</Placeholder>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><span class="eyebrow">Compare</span><h2>Guaranteed rent or fully managed?</h2></div>
+        <p class="muted">Both keep you clear of the day-to-day work. The difference is who carries the letting risk.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>&nbsp;</th><th>Guaranteed rent</th><th>Fully managed</th></tr></thead>
+          <tbody>
+            <tr><td>Who your agreement is with</td><td>Bramstone Atthill, on a fixed-term lease</td><td>Your tenant, with us as managing agent</td></tr>
+            <tr><td>Your monthly income</td><td>Fixed for the term</td><td>The market rent, less our fee</td></tr>
+            <tr><td>Empty weeks between tenants</td><td class="y">Still paid</td><td class="n">No rent</td></tr>
+            <tr><td>Tenant arrears</td><td class="y">Our risk</td><td class="n">Your risk, chased by us</td></tr>
+            <tr><td>Bills and council tax during the term</td><td class="y">Covered by us or residents</td><td>Paid by the tenant; by you when empty</td></tr>
+            <tr><td>Repairs and inspections</td><td class="y">Handled by us</td><td class="y">Handled by us, at your cost</td></tr>
+            <tr><td>Best for</td><td>Certainty and hands-off ownership</td><td>The highest achievable rent</td></tr>
+            <tr><td>Fees</td><td colspan="2"><a href="/landlords/fees">See our fees page</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <span class="eyebrow">Properties we take on</span>
+        <h2 style="margin-top:0">Most London homes qualify.</h2>
+        <ul class="ticks ticks--2">
+          <li>Studios and flats</li>
+          <li>Maisonettes</li>
+          <li>Houses of most sizes</li>
+          <li>HMOs and shared houses</li>
+          <li>Converted buildings</li>
+          <li>Small blocks of flats</li>
+          <li>Empty or tired properties</li>
+          <li>Whole portfolios</li>
+        </ul>
+        <p>We cover the whole of North London, North West London and Central London, including Kensington. See the <a href="/areas">areas we cover</a>.</p>
+        <Placeholder>confirm the property types and sizes accepted onto the scheme, and whether properties needing works are taken on.</Placeholder>
+      </div>
+      <aside class="aside">
+        <h3>Why Bramstone Atthill</h3>
+        <p>We have managed London homes for 20 years and hold a 4.9 Google score. You deal with one named manager who knows your property, and a local team that knows your street.</p>
+        <p class="small muted">Company number {site.companyNumber}.</p>
+        <a class="btn btn--outline" href="/about">About us</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <span class="eyebrow">Questions</span>
+      <h2 style="margin-bottom:28px">Guaranteed rent FAQs</h2>
+      <Faq items={faqs} />
+      <p style="margin-top:24px"><a class="link-arrow" href="/landlords/guaranteed-rent/faqs">Read all guaranteed rent questions →</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="enquire">
+    <div class="wrap split split--form">
+      <div class="prose">
+        <span class="eyebrow">Get an offer</span>
+        <h2 style="margin-top:0">Find out what we could guarantee.</h2>
+        <p>Tell us about the property and a local manager will be in touch within one working day to arrange a visit. You will receive a written offer with no obligation to accept it.</p>
+        <p>Prefer to talk it through? Call <a href={site.phoneHref}>{site.phone}</a>.</p>
+      </div>
+      <EnquiryForm heading="Guaranteed rent enquiry" />
+    </div>
+  </section>
+
+  <CtaBand title="Swap rent that varies for rent you can count on." text="A free visit and a written guaranteed rent offer, with no obligation." primary={{ href: '#enquire', label: 'Get a guaranteed rent offer' }} secondary={{ href: '/landlords/property-management', label: 'Compare fully managed' }} />
+</Base>
