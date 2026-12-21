@@ -1,0 +1,45 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import Faq from '../../../components/Faq.astro';
+import { guaranteedRentFaqs } from '../../../data/guaranteedRentFaqs';
+import { faqSchema, breadcrumbSchema } from '../../../data/schema';
+
+const crumbs = [
+  { href: '/landlords', label: 'Landlords' },
+  { href: '/landlords/guaranteed-rent', label: 'Guaranteed rent' },
+  { href: '/landlords/guaranteed-rent/faqs', label: 'FAQs' },
+];
+const groups = [...new Set(guaranteedRentFaqs.map((f) => f.group))].map((g) => ({
+  name: g,
+  id: g.toLowerCase().replace(/[^a-z]+/g, '-'),
+  items: guaranteedRentFaqs.filter((f) => f.group === g),
+}));
+const title = 'Guaranteed Rent FAQs | Bramstone Atthill London';
+const description = 'Answers for London landlords on guaranteed rent: how the rent is set and paid, lease terms, repairs, bills, licensing, mortgage consent and getting started.';
+---
+<Base title={title} description={description} schema={[faqSchema(guaranteedRentFaqs), breadcrumbSchema(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Guaranteed rent" title="Guaranteed rent questions, answered" lead="Everything landlords usually ask before leasing their property to us, from how the rent is set to what happens at the end of the term.">
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/landlords/guaranteed-rent#enquire">Get a guaranteed rent offer</a>
+      <a class="btn btn--outline" href="/landlords/guaranteed-rent">About the scheme</a>
+    </div>
+  </PageHero>
+
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <nav aria-label="FAQ topics" class="small" style="margin-bottom:36px">
+        {groups.map((g, i) => (<>{i > 0 && ' · '}<a href={`#${g.id}`}>{g.name}</a></>))}
+      </nav>
+      {groups.map((g) => (
+        <div id={g.id} style="margin-top:40px">
+          <h2 style="margin-bottom:20px">{g.name}</h2>
+          <Faq items={g.items} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="Still have a question?" text="Talk it through with a local manager, or ask for a written guaranteed rent offer." primary={{ href: '/landlords/guaranteed-rent#enquire', label: 'Get a guaranteed rent offer' }} secondary={{ href: '/contact', label: 'Contact the team' }} />
+</Base>
