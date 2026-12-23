@@ -29,7 +29,7 @@ const pexels = (file: string, page: string, alt: string, credit: string, subject
 
 export const photos = {
   stuccoTerrace: photo('1587397071165-c1de775ca223', 'SmetS7ownSg', 'A row of white stucco London townhouses behind bare plane trees', 'Luke Tanis', 'Stucco terrace'),
-  tenantsSofa: pexels('8145352', 'women-sitting-on-a-sofa-while-talking-business-8145352', 'Three young professional women talking on a sofa', 'Olia Danilevich', 'Young professionals talking'),
+  tenantsSofa: pexels('7490771', 'women-sitting-on-sofa-while-having-conversation-7490771', 'Three friends chatting over coffee on a sofa', 'RDNE Stock project', 'Friends having coffee'),
   plumber: { ...photo('1749532125405-70950966b0e5', 'jaP5ClBdIyU', 'A plumber in overalls repairing pipework in a bathroom, with a toolbox beside him', 'bhagya laxmi', 'Plumber at work'), crop: 'w=2000&h=1333&fit=crop&crop=focalpoint&fp-x=0.57&fp-y=0.5&fp-z=1.45' },
   georgianDoors: photo('1651964723487-722c8acc07d6', 'MTLo8L8L5i4', 'A Georgian brick terrace in London with brightly painted front doors', 'Daniil Korbut', 'Georgian terrace'),
   keys: photo('1741156386380-0236c72eb6f9', 'bqUZEAeWuok', 'A hand holding a set of house keys inside a front door', 'Jakub Żerdzicki', 'House keys'),
