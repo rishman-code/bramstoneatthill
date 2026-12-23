@@ -1,31 +1,36 @@
 // Stock photography used across the site.
 //
-// Every photo is from Unsplash and used under the Unsplash License
-// (https://unsplash.com/license): free for commercial use, no permission
-// needed, attribution appreciated but not required. Credits are listed on
+// Photos are from Unsplash (https://unsplash.com/license) or, where marked
+// with `pexels(...)`, from Pexels (https://www.pexels.com/license/). Both are
+// free for commercial use, no permission needed, attribution appreciated but
+// not required. Credits are listed on
 // /photo-credits. They show London streets and buildings in general, not
 // properties we let, and the people are models, not our clients.
 //
 // The images are downloaded once at build time, resized and served from
 // this site as WebP (see astro.config.mjs `image.domains`). To swap a photo,
-// change the Unsplash id and file id below.
+// change its ids below.
 
 export interface Photo {
-  /** Unsplash CDN file id, the part after "photo-" */
+  source: 'Unsplash' | 'Pexels';
+  /** Unsplash CDN file id, the part after "photo-", or the Pexels photo number */
   file: string;
-  /** Unsplash photo page id */
+  /** Unsplash photo page id, or the Pexels photo page slug */
   page: string;
   alt: string;
   credit: string;
   subject: string;
+  /** Unsplash only: size and crop parameters, to zoom in on part of the photo */
+  crop?: string;
 }
 
-const photo = (file: string, page: string, alt: string, credit: string, subject: string): Photo => ({ file, page, alt, credit, subject });
+const photo = (file: string, page: string, alt: string, credit: string, subject: string): Photo => ({ source: 'Unsplash', file, page, alt, credit, subject });
+const pexels = (file: string, page: string, alt: string, credit: string, subject: string): Photo => ({ source: 'Pexels', file, page, alt, credit, subject });
 
 export const photos = {
   stuccoTerrace: photo('1587397071165-c1de775ca223', 'SmetS7ownSg', 'A row of white stucco London townhouses behind bare plane trees', 'Luke Tanis', 'Stucco terrace'),
-  tenantsSofa: photo('1739302750675-042ed497a429', 'rjnIYeC6rmA', 'Two friends laughing together on a sofa at home', 'Ninthgrid', 'Friends at home'),
-  engineer: photo('1787672357491-d43acdf974cb', 'F4ox6XvbDps', 'A smiling maintenance engineer in a blue work uniform and cap', 'Divaris Shirichena', 'Maintenance engineer'),
+  tenantsSofa: pexels('7490771', 'women-sitting-on-sofa-while-having-conversation-7490771', 'Three friends chatting over coffee on a sofa', 'RDNE Stock project', 'Friends having coffee'),
+  plumber: { ...photo('1749532125405-70950966b0e5', 'jaP5ClBdIyU', 'A plumber in overalls repairing pipework in a bathroom, with a toolbox beside him', 'bhagya laxmi', 'Plumber at work'), crop: 'w=2000&h=1333&fit=crop&crop=focalpoint&fp-x=0.57&fp-y=0.5&fp-z=1.45' },
   georgianDoors: photo('1651964723487-722c8acc07d6', 'MTLo8L8L5i4', 'A Georgian brick terrace in London with brightly painted front doors', 'Daniil Korbut', 'Georgian terrace'),
   keys: photo('1741156386380-0236c72eb6f9', 'bqUZEAeWuok', 'A hand holding a set of house keys inside a front door', 'Jakub Żerdzicki', 'House keys'),
   drilling: photo('1646640381839-02748ae8ddf0', 'UovTD1dG-lA', 'A tradesman using a drill to repair a window frame', 'Jimmy Nilsson Masth', 'Repair in progress'),
@@ -44,8 +49,12 @@ export const photos = {
 
 export type PhotoKey = keyof typeof photos;
 
-/** Source URL on the Unsplash CDN, capped at 2000px wide so builds stay quick. */
+/** Source URL on the photo library's CDN, capped at 2000px wide so builds stay quick. */
 // PHOTO_BASE lets an offline build point at a local stand-in server.
-const base = process.env.PHOTO_BASE || 'https://images.unsplash.com';
-export const photoSrc = (p: Photo) => `${base}/photo-${p.file}?w=2000&q=85&fm=jpg&fit=max`;
-export const photoPage = (p: Photo) => `https://unsplash.com/photos/${p.page}`;
+const local = process.env.PHOTO_BASE;
+export const photoSrc = (p: Photo) =>
+  p.source === 'Pexels' && !local
+    ? `https://images.pexels.com/photos/${p.file}/pexels-photo-${p.file}.jpeg?auto=compress&cs=tinysrgb&w=2000`
+    : `${local || 'https://images.unsplash.com'}/photo-${p.file}?${p.crop ?? 'w=2000&fit=max'}&q=85&fm=jpg`;
+export const photoPage = (p: Photo) =>
+  p.source === 'Pexels' ? `https://www.pexels.com/photo/${p.page}/` : `https://unsplash.com/photos/${p.page}`;
