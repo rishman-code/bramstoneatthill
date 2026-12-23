@@ -20,6 +20,8 @@ export interface Photo {
   alt: string;
   credit: string;
   subject: string;
+  /** Unsplash only: size and crop parameters, to zoom in on part of the photo */
+  crop?: string;
 }
 
 const photo = (file: string, page: string, alt: string, credit: string, subject: string): Photo => ({ source: 'Unsplash', file, page, alt, credit, subject });
@@ -27,8 +29,8 @@ const pexels = (file: string, page: string, alt: string, credit: string, subject
 
 export const photos = {
   stuccoTerrace: photo('1587397071165-c1de775ca223', 'SmetS7ownSg', 'A row of white stucco London townhouses behind bare plane trees', 'Luke Tanis', 'Stucco terrace'),
-  tenantsSofa: photo('1739302750675-042ed497a429', 'rjnIYeC6rmA', 'Two friends laughing together on a sofa at home', 'Ninthgrid', 'Friends at home'),
-  painters: pexels('7218563', 'smiling-ethnic-couple-painting-wall-with-roller-brushes-at-home-7218563', 'Two people painting the wall of a house white with rollers', 'Blue Bird', 'Painting a house'),
+  tenantsSofa: pexels('8145352', 'women-sitting-on-a-sofa-while-talking-business-8145352', 'Three young professional women talking on a sofa', 'Olia Danilevich', 'Young professionals talking'),
+  plumber: { ...photo('1749532125405-70950966b0e5', 'jaP5ClBdIyU', 'A plumber in overalls repairing pipework in a bathroom, with a toolbox beside him', 'bhagya laxmi', 'Plumber at work'), crop: 'w=2000&h=1333&fit=crop&crop=focalpoint&fp-x=0.57&fp-y=0.5&fp-z=1.45' },
   georgianDoors: photo('1651964723487-722c8acc07d6', 'MTLo8L8L5i4', 'A Georgian brick terrace in London with brightly painted front doors', 'Daniil Korbut', 'Georgian terrace'),
   keys: photo('1741156386380-0236c72eb6f9', 'bqUZEAeWuok', 'A hand holding a set of house keys inside a front door', 'Jakub Żerdzicki', 'House keys'),
   drilling: photo('1646640381839-02748ae8ddf0', 'UovTD1dG-lA', 'A tradesman using a drill to repair a window frame', 'Jimmy Nilsson Masth', 'Repair in progress'),
@@ -53,6 +55,6 @@ const local = process.env.PHOTO_BASE;
 export const photoSrc = (p: Photo) =>
   p.source === 'Pexels' && !local
     ? `https://images.pexels.com/photos/${p.file}/pexels-photo-${p.file}.jpeg?auto=compress&cs=tinysrgb&w=2000`
-    : `${local || 'https://images.unsplash.com'}/photo-${p.file}?w=2000&q=85&fm=jpg&fit=max`;
+    : `${local || 'https://images.unsplash.com'}/photo-${p.file}?${p.crop ?? 'w=2000&fit=max'}&q=85&fm=jpg`;
 export const photoPage = (p: Photo) =>
   p.source === 'Pexels' ? `https://www.pexels.com/photo/${p.page}/` : `https://unsplash.com/photos/${p.page}`;
