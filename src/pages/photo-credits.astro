@@ -4,18 +4,18 @@ import PageHero from '../components/PageHero.astro';
 import { photos, photoPage } from '../data/photos';
 ---
 <Base title="Photo Credits | Bramstone Atthill" description="Credits for the photographs used on the Bramstone Atthill website." noindex>
-  <PageHero eyebrow="Legal" title="Photo credits" lead="The photographs on this site are stock images from Unsplash, used under the Unsplash License. They show London streets and homes in general and are not properties we let. People shown are not our clients." cta={false} />
+  <PageHero eyebrow="Legal" title="Photo credits" lead="The photographs on this site are stock images from Unsplash and Pexels, used under their free licences. They show London streets and homes in general and are not properties we let. People shown are not our clients." cta={false} />
   <section class="section">
     <div class="wrap prose">
       <table class="credits">
         <thead><tr><th>Photo</th><th>Photographer</th><th>Source</th></tr></thead>
         <tbody>
           {Object.values(photos).map((p) => (
-            <tr><td>{p.subject}</td><td>{p.credit}</td><td><a href={photoPage(p)} rel="noopener">Unsplash</a></td></tr>
+            <tr><td>{p.subject}</td><td>{p.credit}</td><td><a href={photoPage(p)} rel="noopener">{p.source}</a></td></tr>
           ))}
         </tbody>
       </table>
-      <p class="small muted" style="margin-top:20px">Licence: <a href="https://unsplash.com/license" rel="noopener">Unsplash License</a>, free for commercial use without permission.</p>
+      <p class="small muted" style="margin-top:20px">Licences: <a href="https://unsplash.com/license" rel="noopener">Unsplash License</a> and <a href="https://www.pexels.com/license/" rel="noopener">Pexels License</a>, free for commercial use without permission.</p>
     </div>
   </section>
 </Base>

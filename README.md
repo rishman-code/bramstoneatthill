@@ -34,4 +34,4 @@ and update `site` in astro.config.mjs and src/data/site.ts to the real domain.
 
 ## Photos
 
-Photos are listed in `src/data/photos.ts` (Unsplash, used under the Unsplash License; credits at `/photo-credits`). They are downloaded and resized to WebP at build time, so the build needs access to `images.unsplash.com`. For an offline build, serve stand-in JPEGs named `photo-<file id>` from a local server and run `PHOTO_BASE=http://localhost:8099 npm run build`.
+Photos are listed in `src/data/photos.ts` (Unsplash and Pexels, used under their free licences; credits at `/photo-credits`). They are downloaded and resized to WebP at build time, so the build needs access to `images.unsplash.com` and `images.pexels.com`. For an offline build, serve stand-in JPEGs named `photo-<file id>` from a local server and run `PHOTO_BASE=http://localhost:8099 npm run build`.
